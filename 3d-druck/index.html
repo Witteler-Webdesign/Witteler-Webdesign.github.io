@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3D-Druck auf Anfrage – Witteler IT-Service</title>
-  <meta name="description" content="Sauberer 3D-Druck in PLA auf Anfrage in Lüdinghausen: Halterungen, Ersatzteile, Alltagshelfer – ab 5 €, zum Abholen oder per Post.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z' fill='%231F3A5F'/%3E%3Cpath d='M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z' fill='%23FAF7F0'/%3E%3Cpath d='M38 22l4 4 8-8' stroke='%23E8A33D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <meta name="description" content="3D-Druck auf Anfrage in Lüdinghausen: Größe wählen, STL-Datei hochladen und Abholung oder Versand direkt anfragen.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z' fill='%231F3A5F'/%3E%3Cpath d='M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z' fill='%23FFFFFF'/%3E%3Cpath d='M38 22l4 4 8-8' stroke='%23E8A33D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -13,16 +13,13 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Witteler IT-Service – Startseite">
-        <svg class="brand-mark" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <a class="brand" href="/">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <path d="M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z" fill="#1F3A5F"/>
-          <path d="M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z" fill="#FAF7F0"/>
+          <path d="M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z" fill="#FFFFFF"/>
           <path d="M38 22l4 4 8-8" stroke="#E8A33D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </svg>
-        <span class="brand-text">
-          <span class="brand-name">Witteler IT-Service</span>
-          <span class="brand-sub">Computer-Hilfe vor Ort · Lüdinghausen</span>
-        </span>
+        <span>Witteler IT-Service</span>
       </a>
 
       <nav class="site-nav" aria-label="Hauptnavigation">
@@ -30,7 +27,7 @@
           <li><a href="/">Start</a></li>
           <li><a href="/leistungen/">Leistungen</a></li>
           <li><a href="/3d-druck/" aria-current="page">3D-Druck</a></li>
-          <li><a href="/kontakt/">Kontakt</a></li>
+          <li><a class="nav-cta" href="/kontakt/">Kontakt</a></li>
         </ul>
       </nav>
     </div>
@@ -41,90 +38,148 @@
       <div class="container">
         <h1>3D-Druck auf Anfrage</h1>
         <p>
-          Ihr fertiges Design, sauber gedruckt in PLA. Sie schicken mir die Datei (z. B. STL) oder nennen Ihr
-          Wunschmodell – ich drucke es aus, zur Abholung in Lüdinghausen oder per Post.
+          Wählen Sie die passende Größe, laden Sie Ihre Druckdatei hoch und entscheiden Sie zwischen Abholung in
+          Lüdinghausen oder Versand.
         </p>
       </div>
     </section>
 
-    <section class="section section-soft">
+    <section class="section" style="padding-top: 1rem;">
       <div class="container">
-        <div class="price-block">
-          <h2>Größen und Preise</h2>
-          <p>Der genaue Preis hängt von Gewicht und Druckdauer ab. Bei aufwendigen Modellen nenne ich Ihnen vorab einen Festpreis.</p>
+        <form id="print-form" class="shop-layout" action="https://formsubmit.co/julian.witteler@gmail.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="Neue 3D-Druck-Anfrage über witteler-webdesign.de">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="Versandkosten_berechnet" id="hidden-shipping" value="0 € (Abholung in Lüdinghausen)">
+          <input type="hidden" name="Richtpreis_gesamt" id="hidden-total" value="ab 5 €">
 
-          <table class="price-table">
-            <thead>
-              <tr>
-                <th>Größe</th>
-                <th>Maße (längste Kante) &amp; Beispiele</th>
-                <th>Preis</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Klein</td>
-                <td>bis ca. 6 cm (z. B. Schlüsselanhänger, Clip, kleine Halterung)</td>
-                <td>ab 5 €</td>
-              </tr>
-              <tr>
-                <td>Mittel</td>
-                <td>bis ca. 12 cm (z. B. Handyhalter, Organizer, Wandhaken, Ersatzteil)</td>
-                <td>ab 12 €</td>
-              </tr>
-              <tr>
-                <td>Groß</td>
-                <td>bis ca. 22 × 22 × 25 cm (z. B. Aufbewahrung, Gehäuse, Regalhalter)</td>
-                <td>ab 25 €</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+          <div class="shop-panel">
+            <div class="shop-step">
+              <div class="shop-step-title">1. Größe wählen</div>
+              <div class="option-grid-3">
+                <div class="choice-card">
+                  <input type="radio" name="Groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="5" data-ship-label="Päckchen" checked>
+                  <label class="choice-label" for="size-s">
+                    <span class="choice-title">Klein</span>
+                    <span class="choice-desc">bis ca. 6 cm (z. B. Clip, Anhänger, kleine Halterung)</span>
+                    <span class="choice-price">ab 5 €</span>
+                  </label>
+                </div>
 
-        <div class="price-block">
-          <h2>Abholung &amp; Versand (innerhalb Deutschlands)</h2>
-          <table class="price-table">
-            <thead>
-              <tr>
-                <th>Option</th>
-                <th>Versandart</th>
-                <th>Kosten</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Abholung in Lüdinghausen</td>
-                <td>persönlich</td>
-                <td>0 €</td>
-              </tr>
-              <tr>
-                <td>Klein</td>
-                <td>Päckchen (inkl. Verpackung)</td>
-                <td>5 €</td>
-              </tr>
-              <tr>
-                <td>Mittel</td>
-                <td>Päckchen (inkl. Verpackung)</td>
-                <td>6 €</td>
-              </tr>
-              <tr>
-                <td>Groß</td>
-                <td>Paket (inkl. Verpackung)</td>
-                <td>8 €</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                <div class="choice-card">
+                  <input type="radio" name="Groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="Päckchen">
+                  <label class="choice-label" for="size-m">
+                    <span class="choice-title">Mittel</span>
+                    <span class="choice-desc">bis ca. 12 cm (z. B. Handyhalter, Ersatzteil, Haken)</span>
+                    <span class="choice-price">ab 12 €</span>
+                  </label>
+                </div>
 
-        <aside class="note-box">
-          <p><strong>Material:</strong> PLA in gängigen Farben (Auswahl je nach Lagerbestand).</p>
-          <p><strong>Design-Anpassungen:</strong> Auf Wunsch nach Aufwand (40 €/Std.).</p>
-          <p><strong>Hinweis:</strong> Gedruckt wird nur, was gedruckt werden darf (eigene Dateien oder Modelle mit passender Lizenz).</p>
-        </aside>
+                <div class="choice-card">
+                  <input type="radio" name="Groesse" id="size-l" value="Groß (bis ca. 22 × 22 × 25 cm)" data-base="25" data-ship="8" data-ship-label="Paket">
+                  <label class="choice-label" for="size-l">
+                    <span class="choice-title">Groß</span>
+                    <span class="choice-desc">bis ca. 22 × 22 × 25 cm (z. B. Gehäuse, Box, Regalhalter)</span>
+                    <span class="choice-price">ab 25 €</span>
+                  </label>
+                </div>
+              </div>
+            </div>
 
-        <p style="margin-top: 2rem;">
-          <a class="btn btn-primary" href="/kontakt/">Modell oder STL-Datei anfragen</a>
-        </p>
+            <div class="shop-step">
+              <div class="shop-step-title">2. STL-Datei hochladen</div>
+              <div class="file-drop">
+                <input type="file" id="stl-file" name="attachment" accept=".stl,.3mf,.obj,.step,.stp">
+                <p class="file-hint" id="file-status">
+                  Formate: .stl, .3mf, .obj (falls größer als 5 MB, gern im Text vermerken – wir klären das per E-Mail).
+                </p>
+              </div>
+            </div>
+
+            <div class="shop-step">
+              <div class="shop-step-title">3. Abholung oder Versand</div>
+              <div class="option-grid-2">
+                <div class="choice-card">
+                  <input type="radio" name="Lieferart" id="del-pickup" value="Persönlich abholen in Lüdinghausen" checked>
+                  <label class="choice-label" for="del-pickup">
+                    <span class="choice-title">Persönlich abholen</span>
+                    <span class="choice-desc">Direkt in Lüdinghausen</span>
+                    <span class="choice-price">0 €</span>
+                  </label>
+                </div>
+
+                <div class="choice-card">
+                  <input type="radio" name="Lieferart" id="del-ship" value="Versand innerhalb Deutschlands">
+                  <label class="choice-label" for="del-ship">
+                    <span class="choice-title">Versand (Deutschland)</span>
+                    <span class="choice-desc" id="ship-type-desc">Automatisch passend zur Größe (Päckchen)</span>
+                    <span class="choice-price" id="ship-price-label">+ 5 €</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="shop-step">
+              <div class="shop-step-title">4. Ihre Kontaktdaten</div>
+              <div class="field">
+                <label for="p-name">Ihr Name *</label>
+                <input id="p-name" name="Name" type="text" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="p-email">Ihre E-Mail-Adresse *</label>
+                <input id="p-email" name="E-Mail" type="email" required autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="p-note">Hinweise / Designanpassung (optional)</label>
+                <textarea id="p-note" name="Hinweise" placeholder="z. B. gewünschte Menge, Maße, Link zum Modell oder Wunsch nach Designanpassung"></textarea>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" required>
+                <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gemäß der <a href="/datenschutz/">Datenschutzerklärung</a> verarbeitet werden.</span>
+              </label>
+
+              <button class="btn btn-primary" type="submit" id="print-submit">3D-Druck-Anfrage absenden</button>
+              <div class="form-status" id="print-status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-label="Zusammenfassung">
+            <h3>Ihre Übersicht</h3>
+            <div class="spec-tags">
+              <span class="spec-tag">Material: PLA</span>
+              <span class="spec-tag">Farbe aktuell: Schwarz</span>
+            </div>
+
+            <ul class="summary-list">
+              <li>
+                <span>Größe</span>
+                <span class="tabular" id="sum-size">Klein</span>
+              </li>
+              <li>
+                <span>Druckpreis</span>
+                <span class="tabular" id="sum-base">ab 5 €</span>
+              </li>
+              <li>
+                <span>Lieferung</span>
+                <span class="tabular" id="sum-ship">0 € (Abholung)</span>
+              </li>
+              <li>
+                <span>Richtpreis gesamt</span>
+                <span class="tabular" id="sum-total">ab 5 €</span>
+              </li>
+            </ul>
+
+            <p class="file-hint" style="margin-bottom: 0.75rem;">
+              <strong>Designanpassungen:</strong> Eigene Anpassungen am Modell nach Aufwand zum Stundensatz von 40 €.
+            </p>
+            <p class="file-hint" style="margin-bottom: 0.75rem;">
+              <strong>Rechtliches:</strong> Gedruckt werden nur eigene Dateien oder Modelle mit passender Lizenz.
+            </p>
+            <p class="file-hint">
+              Der endgültige Festpreis richtet sich nach Gewicht und Druckdauer – Sie erhalten ihn vor dem Druck zur Freigabe.
+            </p>
+          </aside>
+        </form>
       </div>
     </section>
   </main>
@@ -139,5 +194,100 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var sizeInputs = document.querySelectorAll('input[name="Groesse"]');
+      var delInputs = document.querySelectorAll('input[name="Lieferart"]');
+      var sumSize = document.getElementById('sum-size');
+      var sumBase = document.getElementById('sum-base');
+      var sumShip = document.getElementById('sum-ship');
+      var sumTotal = document.getElementById('sum-total');
+      var shipPriceLabel = document.getElementById('ship-price-label');
+      var shipTypeDesc = document.getElementById('ship-type-desc');
+      var hiddenShip = document.getElementById('hidden-shipping');
+      var hiddenTotal = document.getElementById('hidden-total');
+
+      function updateSummary() {
+        var selectedSize = document.querySelector('input[name="Groesse"]:checked');
+        var isShipping = document.getElementById('del-ship').checked;
+        var base = parseInt(selectedSize.dataset.base, 10);
+        var ship = parseInt(selectedSize.dataset.ship, 10);
+        var shipType = selectedSize.dataset.shipLabel;
+        var sizeName = selectedSize.value.split(' ')[0];
+
+        shipPriceLabel.textContent = '+ ' + ship + ' €';
+        shipTypeDesc.textContent = 'Automatisch passend zur Größe (' + shipType + ')';
+
+        sumSize.textContent = sizeName;
+        sumBase.textContent = 'ab ' + base + ' €';
+
+        if (isShipping) {
+          sumShip.textContent = ship + ' € (' + shipType + ')';
+          sumTotal.textContent = 'ab ' + (base + ship) + ' €';
+          hiddenShip.value = ship + ' € (' + shipType + ')';
+          hiddenTotal.value = 'ab ' + (base + ship) + ' €';
+        } else {
+          sumShip.textContent = '0 € (Abholung)';
+          sumTotal.textContent = 'ab ' + base + ' €';
+          hiddenShip.value = '0 € (Abholung in Lüdinghausen)';
+          hiddenTotal.value = 'ab ' + base + ' €';
+        }
+      }
+
+      sizeInputs.forEach(function (el) { el.addEventListener('change', updateSummary); });
+      delInputs.forEach(function (el) { el.addEventListener('change', updateSummary); });
+      updateSummary();
+
+      var fileInput = document.getElementById('stl-file');
+      var fileStatus = document.getElementById('file-status');
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files[0]) {
+          var f = fileInput.files[0];
+          var sizeMB = (f.size / (1024 * 1024)).toFixed(2);
+          fileStatus.textContent = 'Ausgewählt: ' + f.name + ' (' + sizeMB + ' MB)';
+        }
+      });
+
+      var form = document.getElementById('print-form');
+      var statusBox = document.getElementById('print-status');
+      var submitBtn = document.getElementById('print-submit');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird gesendet …';
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+
+        var data = new FormData(form);
+        fetch('https://formsubmit.co/ajax/julian.witteler@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (json.success === 'true' || json.success === true) {
+            statusBox.className = 'form-status is-success';
+            statusBox.textContent = 'Vielen Dank! Ihre 3D-Druck-Anfrage wurde gesendet. Ich melde mich kurzfristig per E-Mail mit dem Festpreis.';
+            form.reset();
+            fileStatus.textContent = 'Formate: .stl, .3mf, .obj (falls größer als 5 MB, gern im Text vermerken).';
+            updateSummary();
+          } else {
+            throw new Error('Fehler');
+          }
+        })
+        .catch(function () {
+          statusBox.className = 'form-status is-error';
+          statusBox.textContent = 'Das automatische Senden hat gerade nicht geklappt. Bitte senden Sie Ihre Datei direkt an julian.witteler@gmail.com.';
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '3D-Druck-Anfrage absenden';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

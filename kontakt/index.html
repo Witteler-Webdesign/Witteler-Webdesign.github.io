@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kontakt – Witteler IT-Service</title>
-  <meta name="description" content="Kontakt zu Witteler IT-Service in Lüdinghausen: Telefon 0178 6860610, WhatsApp, E-Mail und Anschrift für Ihr kostenloses Erstgespräch.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z' fill='%231F3A5F'/%3E%3Cpath d='M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z' fill='%23FAF7F0'/%3E%3Cpath d='M38 22l4 4 8-8' stroke='%23E8A33D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <meta name="description" content="Kontakt zu Witteler IT-Service: +49 178 6860610, WhatsApp, julian.witteler@gmail.com oder direkt über das Anfrageformular.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z' fill='%231F3A5F'/%3E%3Cpath d='M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z' fill='%23FFFFFF'/%3E%3Cpath d='M38 22l4 4 8-8' stroke='%23E8A33D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -13,16 +13,13 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Witteler IT-Service – Startseite">
-        <svg class="brand-mark" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <a class="brand" href="/">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <path d="M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z" fill="#1F3A5F"/>
-          <path d="M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z" fill="#FAF7F0"/>
+          <path d="M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z" fill="#FFFFFF"/>
           <path d="M38 22l4 4 8-8" stroke="#E8A33D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </svg>
-        <span class="brand-text">
-          <span class="brand-name">Witteler IT-Service</span>
-          <span class="brand-sub">Computer-Hilfe vor Ort · Lüdinghausen</span>
-        </span>
+        <span>Witteler IT-Service</span>
       </a>
 
       <nav class="site-nav" aria-label="Hauptnavigation">
@@ -30,7 +27,7 @@
           <li><a href="/">Start</a></li>
           <li><a href="/leistungen/">Leistungen</a></li>
           <li><a href="/3d-druck/">3D-Druck</a></li>
-          <li><a href="/kontakt/" aria-current="page">Kontakt</a></li>
+          <li><a class="nav-cta" href="/kontakt/" aria-current="page">Kontakt</a></li>
         </ul>
       </nav>
     </div>
@@ -40,71 +37,78 @@
     <section class="page-header">
       <div class="container">
         <h1>Kontakt</h1>
-        <p>
-          Melden Sie sich ganz unkompliziert für ein kostenloses Erstgespräch (15 bis 20 Minuten) oder eine
-          Terminanfrage in Lüdinghausen und Umgebung.
-        </p>
+        <p>Schreiben Sie mir einfach kurz Ihr Anliegen oder melden Sie sich direkt per Telefon, WhatsApp oder E-Mail.</p>
       </div>
     </section>
 
-    <section class="section section-soft">
+    <section class="section" style="padding-top: 1rem;">
       <div class="container contact-layout">
-        <div>
-          <h2>Direkt erreichen</h2>
-          <p>Am schnellsten telefonisch oder per WhatsApp:</p>
-          <a class="phone-big" href="tel:+491786860610">0178 6860610</a>
-
-          <ul class="contact-methods">
+        <aside class="contact-card" aria-label="Direkte Kontaktdaten">
+          <ul class="contact-list">
             <li>
-              <strong>WhatsApp:</strong>
-              <a href="https://wa.me/491786860610" target="_blank" rel="noopener noreferrer">Nachricht per WhatsApp senden</a>
+              <span class="contact-label">Telefon</span>
+              <a class="contact-value tabular" href="tel:+491786860610">+49 178 6860610</a>
             </li>
             <li>
-              <strong>E-Mail:</strong>
-              <a href="mailto:julian.witteler@gmail.com">julian.witteler@gmail.com</a>
+              <span class="contact-label">WhatsApp</span>
+              <a class="contact-value" href="https://wa.me/491786860610" target="_blank" rel="noopener noreferrer">Nachricht per WhatsApp senden</a>
             </li>
             <li>
-              <strong>Anschrift:</strong>
-              Julian Witteler · Alfred-Delp-Str. 16 · 59348 Lüdinghausen
-            </li>
-            <li>
-              <strong>Einsatzgebiet:</strong>
-              Lüdinghausen, Seppenrade, Senden, Nordkirchen, Olfen, Ascheberg, Selm, Dülmen, Coesfeld
+              <span class="contact-label">E-Mail</span>
+              <a class="contact-value" href="mailto:julian.witteler@gmail.com">julian.witteler@gmail.com</a>
             </li>
           </ul>
-        </div>
+        </aside>
 
         <div class="form-card">
-          <h2>Kurze Anfrage schreiben</h2>
-          <p>Beim Absenden öffnet sich Ihr E-Mail-Programm mit den eingetragenen Angaben.</p>
-          <form id="anfrage-form">
+          <h2>Anfrage senden</h2>
+          <form id="contact-form" action="https://formsubmit.co/julian.witteler@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Neue Kontaktanfrage über witteler-webdesign.de">
+            <input type="hidden" name="_template" value="table">
+
             <div class="field">
-              <label for="name">Ihr Name</label>
-              <input id="name" name="name" type="text" required autocomplete="name">
+              <label for="c-name">Name *</label>
+              <input id="c-name" name="Name" type="text" required autocomplete="name">
             </div>
 
             <div class="field">
-              <label for="thema">Worum geht es?</label>
-              <select id="thema" name="thema">
+              <label for="c-thema">Worum geht es? *</label>
+              <select id="c-thema" name="Thema" required>
                 <option value="PC-Hilfe vor Ort">PC-Hilfe vor Ort</option>
                 <option value="KI-Einstieg">KI-Einstieg</option>
                 <option value="3D-Druck auf Anfrage">3D-Druck auf Anfrage</option>
-                <option value="Firmen / Läden">Für Firmen und Läden</option>
+                <option value="Für Firmen und Läden">Für Firmen und Läden</option>
                 <option value="Sonstiges">Sonstiges</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="rueckruf">Telefonnummer oder E-Mail für Rückmeldung</label>
-              <input id="rueckruf" name="rueckruf" type="text" required>
+              <label for="c-stadt">Stadt / Wohnort *</label>
+              <input id="c-stadt" name="Stadt" type="text" required autocomplete="address-level2" placeholder="z. B. Lüdinghausen">
             </div>
 
             <div class="field">
-              <label for="nachricht">Kurze Beschreibung</label>
-              <textarea id="nachricht" name="nachricht" required></textarea>
+              <label for="c-email">E-Mail *</label>
+              <input id="c-email" name="E-Mail" type="email" required autocomplete="email">
             </div>
 
-            <button class="btn btn-primary" type="submit">Anfrage per E-Mail vorbereiten</button>
+            <div class="field">
+              <label for="c-tel">Telefonnummer (optional)</label>
+              <input id="c-tel" name="Telefonnummer" type="tel" autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label for="c-beschreibung">Kurze Beschreibung *</label>
+              <textarea id="c-beschreibung" name="Beschreibung" required></textarea>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" required>
+              <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage gemäß der <a href="/datenschutz/">Datenschutzerklärung</a> verarbeitet werden.</span>
+            </label>
+
+            <button class="btn btn-primary" type="submit" id="contact-submit">Absenden</button>
+            <div class="form-status" id="contact-status" role="status" aria-live="polite"></div>
           </form>
         </div>
       </div>
@@ -123,21 +127,44 @@
   </footer>
 
   <script>
-    document.getElementById('anfrage-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = document.getElementById('name').value.trim();
-      var thema = document.getElementById('thema').value;
-      var rueckruf = document.getElementById('rueckruf').value.trim();
-      var nachricht = document.getElementById('nachricht').value.trim();
-      var subject = encodeURIComponent('Anfrage (' + thema + ') – ' + name);
-      var body = encodeURIComponent(
-        'Name: ' + name + '\n' +
-        'Thema: ' + thema + '\n' +
-        'Kontakt für Rückmeldung: ' + rueckruf + '\n\n' +
-        'Nachricht:\n' + nachricht
-      );
-      window.location.href = 'mailto:julian.witteler@gmail.com?subject=' + subject + '&body=' + body;
-    });
+    (function () {
+      var form = document.getElementById('contact-form');
+      var statusBox = document.getElementById('contact-status');
+      var submitBtn = document.getElementById('contact-submit');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird gesendet …';
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+
+        var data = new FormData(form);
+        fetch('https://formsubmit.co/ajax/julian.witteler@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (json.success === 'true' || json.success === true) {
+            statusBox.className = 'form-status is-success';
+            statusBox.textContent = 'Vielen Dank! Ihre Anfrage wurde gesendet. Ich melde mich kurzfristig bei Ihnen.';
+            form.reset();
+          } else {
+            throw new Error('Fehler');
+          }
+        })
+        .catch(function () {
+          statusBox.className = 'form-status is-error';
+          statusBox.textContent = 'Das automatische Senden hat gerade nicht geklappt. Bitte schreiben Sie direkt an julian.witteler@gmail.com oder rufen Sie an.';
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Absenden';
+        });
+      });
+    })();
   </script>
 </body>
 </html>
