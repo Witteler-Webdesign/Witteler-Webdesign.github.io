@@ -62,20 +62,18 @@
 
         <div class="form-card">
           <h2>Anfrage senden</h2>
-          <form id="contact-form" action="https://formsubmit.co/c53a7d90c5c5893b74e0c0710f201da6" method="POST">
-            <input type="hidden" name="_subject" value="Neue Kontaktanfrage über witteler-webdesign.de">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_replyto" id="c-replyto" value="">
+          <form id="contact-form" action="https://forminit.com/f/i2gccn26a1o" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="fi-text-formular" value="Kontaktanfrage">
+            <input type="hidden" name="fi-sender-country" value="DE">
 
             <div class="field">
               <label for="c-name">Name *</label>
-              <input id="c-name" name="Name" type="text" required autocomplete="name">
+              <input id="c-name" name="fi-sender-fullName" type="text" required autocomplete="name">
             </div>
 
             <div class="field">
               <label for="c-thema">Worum geht es? *</label>
-              <select id="c-thema" name="Thema" required>
+              <select id="c-thema" name="fi-select-thema" required>
                 <option value="PC-Hilfe vor Ort">PC-Hilfe vor Ort</option>
                 <option value="KI-Einstieg">KI-Einstieg</option>
                 <option value="3D-Druck auf Anfrage">3D-Druck auf Anfrage</option>
@@ -86,26 +84,26 @@
 
             <div class="field">
               <label for="c-stadt">Stadt / Wohnort *</label>
-              <input id="c-stadt" name="Stadt" type="text" required autocomplete="address-level2" placeholder="z. B. Lüdinghausen">
+              <input id="c-stadt" name="fi-sender-city" type="text" required autocomplete="address-level2" placeholder="z. B. Lüdinghausen">
             </div>
 
             <div class="field">
               <label for="c-email">E-Mail *</label>
-              <input id="c-email" name="E-Mail" type="email" required autocomplete="email">
+              <input id="c-email" name="fi-sender-email" type="email" required autocomplete="email">
             </div>
 
             <div class="field">
               <label for="c-tel">Telefonnummer (optional)</label>
-              <input id="c-tel" name="Telefonnummer" type="tel" autocomplete="tel">
+              <input id="c-tel" name="fi-sender-phone" type="tel" autocomplete="tel">
             </div>
 
             <div class="field">
               <label for="c-beschreibung">Kurze Beschreibung *</label>
-              <textarea id="c-beschreibung" name="Beschreibung" required></textarea>
+              <textarea id="c-beschreibung" name="fi-text-beschreibung" required></textarea>
             </div>
 
             <label class="checkbox-row">
-              <input type="checkbox" required>
+              <input type="checkbox" name="fi-checkbox-datenschutz" value="yes" required>
               <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage gemäß der <a href="/datenschutz/">Datenschutzerklärung</a> verarbeitet werden.</span>
             </label>
 
@@ -128,48 +126,63 @@
     </div>
   </footer>
 
+  <script src="https://forminit.com/sdk/v1/forminit.js"></script>
   <script>
     (function () {
+      // Forminit form: inputs are named fi-{type}-{name}. Rules: https://forminit.com/setup.md
+      var FORM_ID = 'i2gccn26a1o';
+      var FIELD_ERRORS = {
+        'sender.fullName': 'Bitte verwenden Sie im Namen nur Buchstaben, Leerzeichen, Bindestriche, Apostrophe und Punkte.',
+        'sender.email': 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+        'sender.phone': 'Bitte geben Sie eine gültige Telefonnummer ein.'
+      };
+
+      function errorText(error) {
+        var field = (error && error.fieldName) || (/['"]([^'"]+)['"]/.exec((error && error.message) || '') || [])[1];
+        if (field && FIELD_ERRORS[field]) return FIELD_ERRORS[field];
+        if (error && error.error === 'TOO_MANY_REQUESTS') return 'Bitte warten Sie einige Sekunden und versuchen Sie es erneut.';
+        return null;
+      }
+
       var form = document.getElementById('contact-form');
       var statusBox = document.getElementById('contact-status');
       var submitBtn = document.getElementById('contact-submit');
+      var forminit;
+      var sending = false;
 
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Wird gesendet …';
-        statusBox.className = 'form-status';
-        statusBox.textContent = '';
+        if (sending) return;
 
-        var emailInput = document.getElementById('c-email');
-        var replyToInput = document.getElementById('c-replyto');
-        if (emailInput && replyToInput) {
-          replyToInput.value = emailInput.value.trim();
+        var fd = new FormData(form);
+        for (var k of ['fi-sender-fullName', 'fi-sender-firstName', 'fi-sender-lastName']) {
+          var v = fd.get(k);
+          if (typeof v === 'string') fd.set(k, v.replace(/[\u2018\u2019]/g, "'"));
         }
 
-        var data = new FormData(form);
-        fetch('https://formsubmit.co/ajax/c53a7d90c5c5893b74e0c0710f201da6', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: data
-        })
-        .then(function (res) {
-          return res.json().then(function (json) {
-            return { ok: res.ok, json: json };
-          });
-        })
-        .then(function (result) {
-          var json = result.json || {};
-          if (result.ok && (json.success === 'true' || json.success === true)) {
-            statusBox.className = 'form-status is-success';
-            statusBox.textContent = 'Vielen Dank! Ihre Anfrage wurde gesendet. Ich melde mich kurzfristig bei Ihnen.';
-            form.reset();
-          } else {
-            throw new Error(json.message || 'Fehler beim Senden');
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+        sending = true;
+        submitBtn.disabled = true;
+
+        try {
+          if (!forminit) forminit = new Forminit();
+          var result = await forminit.submit(FORM_ID, fd);
+          if (result.error || !result.data || typeof result.data.hashId !== 'string') {
+            console.error('Forminit:', result.error || result.data);
+            var msg = errorText(result.error);
+            if (msg) {
+              statusBox.className = 'form-status is-error';
+              statusBox.textContent = msg;
+              return;
+            }
+            throw new Error('Forminit error');
           }
-        })
-        .catch(function (err) {
-          console.warn('FormSubmit Fehler:', err);
+          statusBox.className = 'form-status is-success';
+          statusBox.textContent = 'Vielen Dank! Ihre Anfrage wurde gesendet. Ich melde mich kurzfristig bei Ihnen.';
+          form.reset();
+        } catch (err) {
+          console.error('Forminit:', err);
           var subject = encodeURIComponent('Kontaktanfrage über witteler-webdesign.de');
           var body = encodeURIComponent(
             'Name: ' + (document.getElementById('c-name').value || '') + '\n' +
@@ -181,11 +194,10 @@
           );
           statusBox.className = 'form-status is-error';
           statusBox.innerHTML = 'Das automatische Senden hat gerade nicht geklappt. <a href="mailto:julian.witteler@gmail.com?subject=' + subject + '&body=' + body + '">Klicken Sie hier, um die Anfrage direkt per E-Mail zu senden</a> oder rufen Sie an.';
-        })
-        .finally(function () {
+        } finally {
+          sending = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Absenden';
-        });
+        }
       });
     })();
   </script>

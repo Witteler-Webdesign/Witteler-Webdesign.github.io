@@ -46,20 +46,17 @@
 
     <section class="section" style="padding-top: 1rem;">
       <div class="container">
-        <form id="print-form" class="shop-layout" action="https://formsubmit.co/c53a7d90c5c5893b74e0c0710f201da6" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="Neue 3D-Druck-Anfrage über witteler-webdesign.de">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_replyto" id="p-replyto" value="">
-          <input type="hidden" name="Versandkosten_berechnet" id="hidden-shipping" value="0 € (Abholung in Lüdinghausen)">
-          <input type="hidden" name="Richtpreis_gesamt" id="hidden-total" value="ab 5 €">
+        <form id="print-form" class="shop-layout" action="https://forminit.com/f/i2gccn26a1o" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="fi-text-formular" value="3D-Druck-Anfrage">
+          <input type="hidden" name="fi-text-versandkosten" id="hidden-shipping" value="0 € (Abholung in Lüdinghausen)">
+          <input type="hidden" name="fi-text-richtpreis" id="hidden-total" value="ab 5 €">
 
           <div class="shop-panel">
             <div class="shop-step">
               <div class="shop-step-title">1. Größe wählen</div>
               <div class="option-grid-3">
                 <div class="choice-card">
-                  <input type="radio" name="Groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="5" data-ship-label="Päckchen" checked>
+                  <input type="radio" name="fi-radio-groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="5" data-ship-label="Päckchen" checked>
                   <label class="choice-label" for="size-s">
                     <span class="choice-title">Klein</span>
                     <span class="choice-desc">bis ca. 6 cm (z. B. Clip, Anhänger, kleine Halterung)</span>
@@ -68,7 +65,7 @@
                 </div>
 
                 <div class="choice-card">
-                  <input type="radio" name="Groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="Päckchen">
+                  <input type="radio" name="fi-radio-groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="Päckchen">
                   <label class="choice-label" for="size-m">
                     <span class="choice-title">Mittel</span>
                     <span class="choice-desc">bis ca. 12 cm (z. B. Handyhalter, Ersatzteil, Haken)</span>
@@ -77,7 +74,7 @@
                 </div>
 
                 <div class="choice-card">
-                  <input type="radio" name="Groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="8" data-ship-label="Paket">
+                  <input type="radio" name="fi-radio-groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="8" data-ship-label="Paket">
                   <label class="choice-label" for="size-l">
                     <span class="choice-title">Groß</span>
                     <span class="choice-desc">bis ca. 20 × 20 × 22 cm (z. B. Gehäuse, Box, Regalhalter)</span>
@@ -91,7 +88,7 @@
               <div class="shop-step-title">2. Druckdatei oder eigenes Design</div>
               <div class="option-grid-2">
                 <div class="choice-card">
-                  <input type="radio" name="Ausfuehrung" id="mode-stl" value="Eigene STL-Datei" checked>
+                  <input type="radio" name="fi-radio-ausfuehrung" id="mode-stl" value="Eigene STL-Datei" checked>
                   <label class="choice-label" for="mode-stl">
                     <span class="choice-title">Ich habe eine eigene Datei</span>
                     <span class="choice-desc">STL, 3MF, OBJ oder STEP direkt hochladen</span>
@@ -99,7 +96,7 @@
                 </div>
 
                 <div class="choice-card">
-                  <input type="radio" name="Ausfuehrung" id="mode-design" value="Eigenes Design anfertigen lassen">
+                  <input type="radio" name="fi-radio-ausfuehrung" id="mode-design" value="Eigenes Design anfertigen lassen">
                   <label class="choice-label" for="mode-design">
                     <span class="choice-title">Ich möchte ein eigenes Design</span>
                     <span class="choice-desc">Ich entwerfe Ihr Teil nach Ihrer Beschreibung &amp; Fotos</span>
@@ -109,7 +106,7 @@
 
               <div class="mode-panel" id="panel-stl">
                 <label class="upload-zone" id="stl-dropzone" for="stl-file">
-                  <input class="upload-input-hidden" type="file" id="stl-file" name="attachment" accept=".stl,.3mf,.obj,.step,.stp">
+                  <input class="upload-input-hidden" type="file" id="stl-file" name="fi-file-stl" accept=".stl,.3mf,.obj,.step,.stp">
                   <span class="upload-icon" aria-hidden="true">
                     <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -126,11 +123,11 @@
               <div class="mode-panel" id="panel-design" hidden>
                 <div class="field">
                   <label for="design-desc">Beschreibung, Maße &amp; Wünsche *</label>
-                  <textarea id="design-desc" name="Designbeschreibung" placeholder="Beschreiben Sie hier genau, was Sie brauchen: wofür das Teil gedacht ist, ungefähre Maße (z. B. 8 × 5 × 2 cm), gewünschte Form, Löcher, Befestigung oder Menge."></textarea>
+                  <textarea id="design-desc" name="fi-text-designbeschreibung" placeholder="Beschreiben Sie hier genau, was Sie brauchen: wofür das Teil gedacht ist, ungefähre Maße (z. B. 8 × 5 × 2 cm), gewünschte Form, Löcher, Befestigung oder Menge."></textarea>
                 </div>
 
                 <label class="upload-zone" id="photo-dropzone" for="photo-file">
-                  <input class="upload-input-hidden" type="file" id="photo-file" name="attachment[]" accept="image/*,.pdf" multiple disabled>
+                  <input class="upload-input-hidden" type="file" id="photo-file" name="fi-file-fotos[]" accept="image/*,.pdf" multiple disabled>
                   <span class="upload-icon" aria-hidden="true">
                     <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -153,7 +150,7 @@
               <div class="shop-step-title">3. Abholung oder Versand</div>
               <div class="option-grid-2">
                 <div class="choice-card">
-                  <input type="radio" name="Lieferart" id="del-pickup" value="Persönlich abholen in Lüdinghausen" checked>
+                  <input type="radio" name="fi-radio-lieferart" id="del-pickup" value="Persönlich abholen in Lüdinghausen" checked>
                   <label class="choice-label" for="del-pickup">
                     <span class="choice-title">Persönlich abholen</span>
                     <span class="choice-desc">Direkt in Lüdinghausen</span>
@@ -162,7 +159,7 @@
                 </div>
 
                 <div class="choice-card">
-                  <input type="radio" name="Lieferart" id="del-ship" value="Versand innerhalb Deutschlands">
+                  <input type="radio" name="fi-radio-lieferart" id="del-ship" value="Versand innerhalb Deutschlands">
                   <label class="choice-label" for="del-ship">
                     <span class="choice-title">Versand (Deutschland)</span>
                     <span class="choice-desc" id="ship-type-desc">Automatisch passend zur Größe (Päckchen)</span>
@@ -176,19 +173,19 @@
               <div class="shop-step-title">4. Ihre Kontaktdaten</div>
               <div class="field">
                 <label for="p-name">Ihr Name *</label>
-                <input id="p-name" name="Name" type="text" required autocomplete="name">
+                <input id="p-name" name="fi-sender-fullName" type="text" required autocomplete="name">
               </div>
               <div class="field">
                 <label for="p-email">Ihre E-Mail-Adresse *</label>
-                <input id="p-email" name="E-Mail" type="email" required autocomplete="email">
+                <input id="p-email" name="fi-sender-email" type="email" required autocomplete="email">
               </div>
               <div class="field">
                 <label for="p-note">Hinweise / Designanpassung (optional)</label>
-                <textarea id="p-note" name="Hinweise" placeholder="z. B. gewünschte Menge, Maße, Link zum Modell oder Wunsch nach Designanpassung"></textarea>
+                <textarea id="p-note" name="fi-text-hinweise" placeholder="z. B. gewünschte Menge, Maße, Link zum Modell oder Wunsch nach Designanpassung"></textarea>
               </div>
 
               <label class="checkbox-row">
-                <input type="checkbox" required>
+                <input type="checkbox" name="fi-checkbox-datenschutz" value="yes" required>
                 <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gemäß der <a href="/datenschutz/">Datenschutzerklärung</a> verarbeitet werden.</span>
               </label>
 
@@ -256,11 +253,26 @@
     </div>
   </footer>
 
+  <script src="https://forminit.com/sdk/v1/forminit.js"></script>
   <script>
     (function () {
-      var sizeInputs = document.querySelectorAll('input[name="Groesse"]');
-      var modeInputs = document.querySelectorAll('input[name="Ausfuehrung"]');
-      var delInputs = document.querySelectorAll('input[name="Lieferart"]');
+      // Forminit form: inputs are named fi-{type}-{name}. Rules: https://forminit.com/setup.md
+      var FORM_ID = 'i2gccn26a1o';
+      var FIELD_ERRORS = {
+        'sender.fullName': 'Bitte verwenden Sie im Namen nur Buchstaben, Leerzeichen, Bindestriche, Apostrophe und Punkte.',
+        'sender.email': 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'
+      };
+
+      function errorText(error) {
+        var field = (error && error.fieldName) || (/['"]([^'"]+)['"]/.exec((error && error.message) || '') || [])[1];
+        if (field && FIELD_ERRORS[field]) return FIELD_ERRORS[field];
+        if (error && error.error === 'TOO_MANY_REQUESTS') return 'Bitte warten Sie einige Sekunden und versuchen Sie es erneut.';
+        return null;
+      }
+
+      var sizeInputs = document.querySelectorAll('input[name="fi-radio-groesse"]');
+      var modeInputs = document.querySelectorAll('input[name="fi-radio-ausfuehrung"]');
+      var delInputs = document.querySelectorAll('input[name="fi-radio-lieferart"]');
       var panelStl = document.getElementById('panel-stl');
       var panelDesign = document.getElementById('panel-design');
       var designDesc = document.getElementById('design-desc');
@@ -287,7 +299,7 @@
       }
 
       function updateSummary() {
-        var selectedSize = document.querySelector('input[name="Groesse"]:checked');
+        var selectedSize = document.querySelector('input[name="fi-radio-groesse"]:checked');
         var isShipping = document.getElementById('del-ship').checked;
         var isDesign = document.getElementById('mode-design').checked;
         var base = parseInt(selectedSize.dataset.base, 10);
@@ -422,61 +434,56 @@
       var form = document.getElementById('print-form');
       var statusBox = document.getElementById('print-status');
       var submitBtn = document.getElementById('print-submit');
+      var forminit;
+      var sending = false;
 
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
-        statusBox.className = 'form-status';
-        statusBox.textContent = '';
+        if (sending) return;
 
-        var activeFileInput = document.getElementById('mode-design').checked ? photoFileInput : stlFileInput;
-        var totalBytes = 0;
-        if (activeFileInput && activeFileInput.files) {
-          Array.prototype.forEach.call(activeFileInput.files, function (f) {
-            totalBytes += f.size;
-          });
+        var fd = new FormData(form);
+        for (var k of ['fi-sender-fullName', 'fi-sender-firstName', 'fi-sender-lastName']) {
+          var v = fd.get(k);
+          if (typeof v === 'string') fd.set(k, v.replace(/[\u2018\u2019]/g, "'"));
         }
-        if (totalBytes > 5 * 1024 * 1024) {
+
+        var totalBytes = 0;
+        for (var value of fd.values()) {
+          if (value instanceof File) totalBytes += value.size;
+        }
+        if (totalBytes > 24 * 1024 * 1024) {
           statusBox.className = 'form-status is-error';
-          statusBox.textContent = 'Die ausgewählten Dateien sind zusammen größer als 5 MB. Bitte entfernen Sie große Dateien und vermerken Sie diese kurz im Textfeld – ich melde mich dann per E-Mail.';
+          statusBox.textContent = 'Die ausgewählten Dateien sind zusammen größer als 24 MB. Bitte entfernen Sie große Dateien und vermerken Sie diese kurz im Textfeld – ich melde mich dann per E-Mail.';
           return;
         }
 
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+        sending = true;
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Wird gesendet …';
 
-        var emailInput = document.getElementById('p-email');
-        var replyToInput = document.getElementById('p-replyto');
-        if (emailInput && replyToInput) {
-          replyToInput.value = emailInput.value.trim();
-        }
-
-        var data = new FormData(form);
-        fetch('https://formsubmit.co/ajax/c53a7d90c5c5893b74e0c0710f201da6', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: data
-        })
-        .then(function (res) {
-          return res.json().then(function (json) {
-            return { ok: res.ok, json: json };
-          });
-        })
-        .then(function (result) {
-          var json = result.json || {};
-          if (result.ok && (json.success === 'true' || json.success === true)) {
-            statusBox.className = 'form-status is-success';
-            statusBox.textContent = 'Vielen Dank! Ihre 3D-Druck-Anfrage wurde gesendet. Ich melde mich kurzfristig per E-Mail zur Abstimmung und mit dem Festpreis.';
-            form.reset();
-            renderStlFiles();
-            renderPhotoFiles();
-            updateMode();
-            updateSummary();
-          } else {
-            throw new Error(json.message || 'Fehler beim Senden');
+        try {
+          if (!forminit) forminit = new Forminit();
+          var result = await forminit.submit(FORM_ID, fd);
+          if (result.error || !result.data || typeof result.data.hashId !== 'string') {
+            console.error('Forminit:', result.error || result.data);
+            var msg = errorText(result.error);
+            if (msg) {
+              statusBox.className = 'form-status is-error';
+              statusBox.textContent = msg;
+              return;
+            }
+            throw new Error('Forminit error');
           }
-        })
-        .catch(function (err) {
-          console.warn('FormSubmit Fehler:', err);
+          statusBox.className = 'form-status is-success';
+          statusBox.textContent = 'Vielen Dank! Ihre 3D-Druck-Anfrage wurde gesendet. Ich melde mich kurzfristig per E-Mail zur Abstimmung und mit dem Festpreis.';
+          form.reset();
+          renderStlFiles();
+          renderPhotoFiles();
+          updateMode();
+          updateSummary();
+        } catch (err) {
+          console.error('Forminit:', err);
           var subject = encodeURIComponent('3D-Druck-Anfrage über witteler-webdesign.de');
           var body = encodeURIComponent(
             'Name: ' + (document.getElementById('p-name').value || '') + '\n' +
@@ -487,11 +494,10 @@
           );
           statusBox.className = 'form-status is-error';
           statusBox.innerHTML = 'Das automatische Senden hat gerade nicht geklappt. <a href="mailto:julian.witteler@gmail.com?subject=' + subject + '&body=' + body + '">Klicken Sie hier, um die Anfrage direkt per E-Mail zu senden</a> (bitte Datei ggf. anhängen).';
-        })
-        .finally(function () {
+        } finally {
+          sending = false;
           submitBtn.disabled = false;
-          submitBtn.textContent = '3D-Druck-Anfrage absenden';
-        });
+        }
       });
     })();
   </script>
