@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – Witteler IT-Service</title>
+  <meta name="description" content="Kontakt zu Witteler IT-Service in Lüdinghausen: Telefon 0178 6860610, WhatsApp, E-Mail und Anschrift für Ihr kostenloses Erstgespräch.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z' fill='%231F3A5F'/%3E%3Cpath d='M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z' fill='%23FAF7F0'/%3E%3Cpath d='M38 22l4 4 8-8' stroke='%23E8A33D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Witteler IT-Service – Startseite">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z" fill="#1F3A5F"/>
+          <path d="M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z" fill="#FAF7F0"/>
+          <path d="M38 22l4 4 8-8" stroke="#E8A33D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Witteler IT-Service</span>
+          <span class="brand-sub">Computer-Hilfe vor Ort · Lüdinghausen</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/">Start</a></li>
+          <li><a href="/leistungen/">Leistungen</a></li>
+          <li><a href="/3d-druck/">3D-Druck</a></li>
+          <li><a href="/kontakt/" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="hauptinhalt">
+    <section class="page-header">
+      <div class="container">
+        <h1>Kontakt</h1>
+        <p>
+          Melden Sie sich ganz unkompliziert für ein kostenloses Erstgespräch (15 bis 20 Minuten) oder eine
+          Terminanfrage in Lüdinghausen und Umgebung.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container contact-layout">
+        <div>
+          <h2>Direkt erreichen</h2>
+          <p>Am schnellsten telefonisch oder per WhatsApp:</p>
+          <a class="phone-big" href="tel:+491786860610">0178 6860610</a>
+
+          <ul class="contact-methods">
+            <li>
+              <strong>WhatsApp:</strong>
+              <a href="https://wa.me/491786860610" target="_blank" rel="noopener noreferrer">Nachricht per WhatsApp senden</a>
+            </li>
+            <li>
+              <strong>E-Mail:</strong>
+              <a href="mailto:julian.witteler@gmail.com">julian.witteler@gmail.com</a>
+            </li>
+            <li>
+              <strong>Anschrift:</strong>
+              Julian Witteler · Alfred-Delp-Str. 16 · 59348 Lüdinghausen
+            </li>
+            <li>
+              <strong>Einsatzgebiet:</strong>
+              Lüdinghausen, Seppenrade, Senden, Nordkirchen, Olfen, Ascheberg, Selm, Dülmen, Coesfeld
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <h2>Kurze Anfrage schreiben</h2>
+          <p>Beim Absenden öffnet sich Ihr E-Mail-Programm mit den eingetragenen Angaben.</p>
+          <form id="anfrage-form">
+            <div class="field">
+              <label for="name">Ihr Name</label>
+              <input id="name" name="name" type="text" required autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="thema">Worum geht es?</label>
+              <select id="thema" name="thema">
+                <option value="PC-Hilfe vor Ort">PC-Hilfe vor Ort</option>
+                <option value="KI-Einstieg">KI-Einstieg</option>
+                <option value="3D-Druck auf Anfrage">3D-Druck auf Anfrage</option>
+                <option value="Firmen / Läden">Für Firmen und Läden</option>
+                <option value="Sonstiges">Sonstiges</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="rueckruf">Telefonnummer oder E-Mail für Rückmeldung</label>
+              <input id="rueckruf" name="rueckruf" type="text" required>
+            </div>
+
+            <div class="field">
+              <label for="nachricht">Kurze Beschreibung</label>
+              <textarea id="nachricht" name="nachricht" required></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Anfrage per E-Mail vorbereiten</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Witteler IT-Service · Julian Witteler · Lüdinghausen · Kleinunternehmer nach § 19 UStG</p>
+      <nav class="footer-nav" aria-label="Rechtliches und Kontakt">
+        <a href="/kontakt/">Kontakt</a>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('anfrage-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var thema = document.getElementById('thema').value;
+      var rueckruf = document.getElementById('rueckruf').value.trim();
+      var nachricht = document.getElementById('nachricht').value.trim();
+      var subject = encodeURIComponent('Anfrage (' + thema + ') – ' + name);
+      var body = encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Thema: ' + thema + '\n' +
+        'Kontakt für Rückmeldung: ' + rueckruf + '\n\n' +
+        'Nachricht:\n' + nachricht
+      );
+      window.location.href = 'mailto:julian.witteler@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
