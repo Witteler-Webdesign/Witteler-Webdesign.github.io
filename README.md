@@ -1,20 +1,15 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Witteler IT-Service
 
-# Run and deploy your AI Studio app
+Statische Website für **Witteler IT-Service** (*Computer-Hilfe vor Ort · Lüdinghausen*).
 
-This contains everything you need to run your app locally.
+## Aufbau
 
-View your app in AI Studio: https://ai.studio/apps/a8c62731-f598-44b3-afe2-1be250ed459d
+- `index.html` – Semantische, barrierearme HTML5-Seite ohne Build-Schritt
+- `styles.css` – Klassisches, ruhiges Stylesheet (ohne externe Fonts oder Tracker)
+- `assets/logo.jpeg` – Logo von Witteler IT-Service
+- `CNAME` – Custom-Domain-Konfiguration (`witteler-webdesign.de`)
 
-## Run Locally
+## Hinweise
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Hosting direkt über **GitHub Pages** (`Deploy from a branch` → `main` / `/ (root)`).
+- Platzhalter im Kontaktbereich sowie im Entwurf für Impressum (`§ 5 DDG`) und Datenschutz vor der endgültigen Veröffentlichung prüfen und vervollständigen.
