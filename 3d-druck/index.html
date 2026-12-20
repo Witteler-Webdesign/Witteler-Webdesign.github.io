@@ -75,10 +75,10 @@
                 </div>
 
                 <div class="choice-card">
-                  <input type="radio" name="Groesse" id="size-l" value="Groß (bis ca. 22 × 22 × 25 cm)" data-base="25" data-ship="8" data-ship-label="Paket">
+                  <input type="radio" name="Groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="8" data-ship-label="Paket">
                   <label class="choice-label" for="size-l">
                     <span class="choice-title">Groß</span>
-                    <span class="choice-desc">bis ca. 22 × 22 × 25 cm (z. B. Gehäuse, Box, Regalhalter)</span>
+                    <span class="choice-desc">bis ca. 20 × 20 × 22 cm (z. B. Gehäuse, Box, Regalhalter)</span>
                     <span class="choice-price">ab 25 €</span>
                   </label>
                 </div>
@@ -86,12 +86,68 @@
             </div>
 
             <div class="shop-step">
-              <div class="shop-step-title">2. STL-Datei hochladen</div>
-              <div class="file-drop">
-                <input type="file" id="stl-file" name="attachment" accept=".stl,.3mf,.obj,.step,.stp">
-                <p class="file-hint" id="file-status">
-                  Formate: .stl, .3mf, .obj (falls größer als 5 MB, gern im Text vermerken – wir klären das per E-Mail).
-                </p>
+              <div class="shop-step-title">2. Druckdatei oder eigenes Design</div>
+              <div class="option-grid-2">
+                <div class="choice-card">
+                  <input type="radio" name="Ausfuehrung" id="mode-stl" value="Eigene STL-Datei" checked>
+                  <label class="choice-label" for="mode-stl">
+                    <span class="choice-title">Ich habe eine eigene Datei</span>
+                    <span class="choice-desc">STL, 3MF, OBJ oder STEP direkt hochladen</span>
+                    <span class="choice-price">Nur Druckpreis</span>
+                  </label>
+                </div>
+
+                <div class="choice-card">
+                  <input type="radio" name="Ausfuehrung" id="mode-design" value="Eigenes Design anfertigen lassen">
+                  <label class="choice-label" for="mode-design">
+                    <span class="choice-title">Ich möchte ein eigenes Design</span>
+                    <span class="choice-desc">Ich entwerfe Ihr Teil nach Ihrer Beschreibung &amp; Fotos</span>
+                    <span class="choice-price">nach Gespräch (40 €/Std.)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="mode-panel" id="panel-stl">
+                <label class="upload-zone" id="stl-dropzone" for="stl-file">
+                  <input class="upload-input-hidden" type="file" id="stl-file" name="attachment" accept=".stl,.3mf,.obj,.step,.stp">
+                  <span class="upload-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </span>
+                  <span class="upload-title">3D-Datei hierher ziehen oder auswählen</span>
+                  <span class="upload-action">Datei auswählen</span>
+                  <span class="file-hint">Formate: .stl, .3mf, .obj, .step (falls größer als 5 MB, gern unten im Text vermerken).</span>
+                </label>
+                <ul class="upload-list" id="stl-file-list" aria-live="polite"></ul>
+              </div>
+
+              <div class="mode-panel" id="panel-design" hidden>
+                <div class="field">
+                  <label for="design-desc">Beschreibung, Maße &amp; Wünsche *</label>
+                  <textarea id="design-desc" name="Designbeschreibung" placeholder="Beschreiben Sie hier genau, was Sie brauchen: wofür das Teil gedacht ist, ungefähre Maße (z. B. 8 × 5 × 2 cm), gewünschte Form, Löcher, Befestigung oder Menge."></textarea>
+                </div>
+
+                <label class="upload-zone" id="photo-dropzone" for="photo-file">
+                  <input class="upload-input-hidden" type="file" id="photo-file" name="attachment" accept="image/*,.pdf" multiple disabled>
+                  <span class="upload-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                      <circle cx="8.5" cy="8.5" r="1.5"/>
+                      <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                  </span>
+                  <span class="upload-title">Fotos oder Skizzen hierher ziehen oder auswählen</span>
+                  <span class="upload-action">Fotos auswählen</span>
+                  <span class="file-hint">Sehr gern Fotos vom kaputten Teil, einer Skizze mit Maßen oder dem Einsatzort (.jpg, .png, .pdf).</span>
+                </label>
+                <ul class="upload-list" id="photo-file-list" aria-live="polite"></ul>
+
+                <div class="design-note-box">
+                  <p><strong>Erst Rücksprache, dann Druck:</strong> Es wird nicht direkt produziert. Nach Ihrer Anfrage melde ich mich persönlich bei Ihnen, um Design, Maße und den genauen Festpreis abzustimmen.</p>
+                </div>
               </div>
             </div>
 
@@ -156,6 +212,10 @@
                 <span class="tabular" id="sum-size">Klein</span>
               </li>
               <li>
+                <span>Ausführung</span>
+                <span class="tabular" id="sum-mode">Eigene Datei</span>
+              </li>
+              <li>
                 <span>Druckpreis</span>
                 <span class="tabular" id="sum-base">ab 5 €</span>
               </li>
@@ -170,13 +230,16 @@
             </ul>
 
             <p class="file-hint" style="margin-bottom: 0.75rem;">
-              <strong>Designanpassungen:</strong> Eigene Anpassungen am Modell nach Aufwand zum Stundensatz von 40 €.
+              <strong>Kein Direktdruck:</strong> Nach Ihrer Anfrage trete ich zunächst persönlich mit Ihnen in Kontakt, um alles abzustimmen.
+            </p>
+            <p class="file-hint" style="margin-bottom: 0.75rem;">
+              <strong>Design &amp; Anpassungen:</strong> Eigene Entwürfe oder Anpassungen am Modell nach Aufwand zum Stundensatz von 40 €.
             </p>
             <p class="file-hint" style="margin-bottom: 0.75rem;">
               <strong>Rechtliches:</strong> Gedruckt werden nur eigene Dateien oder Modelle mit passender Lizenz.
             </p>
             <p class="file-hint">
-              Der endgültige Festpreis richtet sich nach Gewicht und Druckdauer – Sie erhalten ihn vor dem Druck zur Freigabe.
+              Der endgültige Festpreis richtet sich nach Gewicht, Druckdauer und eventuellem Designaufwand – Sie erhalten ihn vor dem Druck zur Freigabe.
             </p>
           </aside>
         </form>
@@ -198,8 +261,15 @@
   <script>
     (function () {
       var sizeInputs = document.querySelectorAll('input[name="Groesse"]');
+      var modeInputs = document.querySelectorAll('input[name="Ausfuehrung"]');
       var delInputs = document.querySelectorAll('input[name="Lieferart"]');
+      var panelStl = document.getElementById('panel-stl');
+      var panelDesign = document.getElementById('panel-design');
+      var designDesc = document.getElementById('design-desc');
+      var stlFileInput = document.getElementById('stl-file');
+      var photoFileInput = document.getElementById('photo-file');
       var sumSize = document.getElementById('sum-size');
+      var sumMode = document.getElementById('sum-mode');
       var sumBase = document.getElementById('sum-base');
       var sumShip = document.getElementById('sum-ship');
       var sumTotal = document.getElementById('sum-total');
@@ -208,9 +278,20 @@
       var hiddenShip = document.getElementById('hidden-shipping');
       var hiddenTotal = document.getElementById('hidden-total');
 
+      function updateMode() {
+        var isDesign = document.getElementById('mode-design').checked;
+        panelStl.hidden = isDesign;
+        panelDesign.hidden = !isDesign;
+        stlFileInput.disabled = isDesign;
+        photoFileInput.disabled = !isDesign;
+        designDesc.required = isDesign;
+        sumMode.textContent = isDesign ? 'Eigenes Design' : 'Eigene Datei';
+      }
+
       function updateSummary() {
         var selectedSize = document.querySelector('input[name="Groesse"]:checked');
         var isShipping = document.getElementById('del-ship').checked;
+        var isDesign = document.getElementById('mode-design').checked;
         var base = parseInt(selectedSize.dataset.base, 10);
         var ship = parseInt(selectedSize.dataset.ship, 10);
         var shipType = selectedSize.dataset.shipLabel;
@@ -222,32 +303,119 @@
         sumSize.textContent = sizeName;
         sumBase.textContent = 'ab ' + base + ' €';
 
+        var totalText = 'ab ' + (isShipping ? base + ship : base) + ' €';
+        if (isDesign) {
+          totalText += ' (+ Design)';
+        }
+
         if (isShipping) {
           sumShip.textContent = ship + ' € (' + shipType + ')';
-          sumTotal.textContent = 'ab ' + (base + ship) + ' €';
+          sumTotal.textContent = totalText;
           hiddenShip.value = ship + ' € (' + shipType + ')';
-          hiddenTotal.value = 'ab ' + (base + ship) + ' €';
+          hiddenTotal.value = totalText;
         } else {
           sumShip.textContent = '0 € (Abholung)';
-          sumTotal.textContent = 'ab ' + base + ' €';
+          sumTotal.textContent = totalText;
           hiddenShip.value = '0 € (Abholung in Lüdinghausen)';
-          hiddenTotal.value = 'ab ' + base + ' €';
+          hiddenTotal.value = totalText;
         }
       }
 
       sizeInputs.forEach(function (el) { el.addEventListener('change', updateSummary); });
       delInputs.forEach(function (el) { el.addEventListener('change', updateSummary); });
+      modeInputs.forEach(function (el) {
+        el.addEventListener('change', function () {
+          updateMode();
+          updateSummary();
+        });
+      });
+      updateMode();
       updateSummary();
 
-      var fileInput = document.getElementById('stl-file');
-      var fileStatus = document.getElementById('file-status');
-      fileInput.addEventListener('change', function () {
-        if (fileInput.files && fileInput.files[0]) {
-          var f = fileInput.files[0];
-          var sizeMB = (f.size / (1024 * 1024)).toFixed(2);
-          fileStatus.textContent = 'Ausgewählt: ' + f.name + ' (' + sizeMB + ' MB)';
+      function setupDropzone(dropzoneId, inputEl, listId) {
+        var dropzone = document.getElementById(dropzoneId);
+        var listEl = document.getElementById(listId);
+
+        function renderFiles() {
+          listEl.innerHTML = '';
+          if (!inputEl.files || inputEl.files.length === 0) return;
+
+          Array.prototype.forEach.call(inputEl.files, function (f, idx) {
+            var li = document.createElement('li');
+            li.className = 'upload-item';
+
+            var nameSpan = document.createElement('span');
+            nameSpan.className = 'upload-item-name';
+            nameSpan.textContent = f.name;
+
+            var metaSpan = document.createElement('span');
+            metaSpan.className = 'upload-item-meta';
+            metaSpan.textContent = (f.size / (1024 * 1024)).toFixed(2) + ' MB';
+
+            var removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'upload-clear';
+            removeBtn.textContent = 'Entfernen';
+            removeBtn.addEventListener('click', function () {
+              if (typeof DataTransfer !== 'undefined') {
+                var dt = new DataTransfer();
+                Array.prototype.forEach.call(inputEl.files, function (file, i) {
+                  if (i !== idx) dt.items.add(file);
+                });
+                inputEl.files = dt.files;
+              } else {
+                inputEl.value = '';
+              }
+              renderFiles();
+            });
+
+            metaSpan.appendChild(removeBtn);
+            li.appendChild(nameSpan);
+            li.appendChild(metaSpan);
+            listEl.appendChild(li);
+          });
         }
-      });
+
+        inputEl.addEventListener('change', renderFiles);
+
+        ['dragenter', 'dragover'].forEach(function (evtName) {
+          dropzone.addEventListener(evtName, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.add('is-dragover');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach(function (evtName) {
+          dropzone.addEventListener(evtName, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.remove('is-dragover');
+          });
+        });
+
+        dropzone.addEventListener('drop', function (e) {
+          var dropped = e.dataTransfer && e.dataTransfer.files;
+          if (!dropped || dropped.length === 0) return;
+          if (typeof DataTransfer !== 'undefined') {
+            var dt = new DataTransfer();
+            if (inputEl.multiple && inputEl.files) {
+              Array.prototype.forEach.call(inputEl.files, function (f) { dt.items.add(f); });
+            }
+            var limit = inputEl.multiple ? dropped.length : 1;
+            for (var i = 0; i < limit; i++) {
+              dt.items.add(dropped[i]);
+            }
+            inputEl.files = dt.files;
+            renderFiles();
+          }
+        });
+
+        return renderFiles;
+      }
+
+      var renderStlFiles = setupDropzone('stl-dropzone', stlFileInput, 'stl-file-list');
+      var renderPhotoFiles = setupDropzone('photo-dropzone', photoFileInput, 'photo-file-list');
 
       var form = document.getElementById('print-form');
       var statusBox = document.getElementById('print-status');
@@ -270,9 +438,11 @@
         .then(function (json) {
           if (json.success === 'true' || json.success === true) {
             statusBox.className = 'form-status is-success';
-            statusBox.textContent = 'Vielen Dank! Ihre 3D-Druck-Anfrage wurde gesendet. Ich melde mich kurzfristig per E-Mail mit dem Festpreis.';
+            statusBox.textContent = 'Vielen Dank! Ihre 3D-Druck-Anfrage wurde gesendet. Ich melde mich kurzfristig per E-Mail zur Abstimmung und mit dem Festpreis.';
             form.reset();
-            fileStatus.textContent = 'Formate: .stl, .3mf, .obj (falls größer als 5 MB, gern im Text vermerken).';
+            renderStlFiles();
+            renderPhotoFiles();
+            updateMode();
             updateSummary();
           } else {
             throw new Error('Fehler');
@@ -280,7 +450,7 @@
         })
         .catch(function () {
           statusBox.className = 'form-status is-error';
-          statusBox.textContent = 'Das automatische Senden hat gerade nicht geklappt. Bitte senden Sie Ihre Datei direkt an julian.witteler@gmail.com.';
+          statusBox.textContent = 'Das automatische Senden hat gerade nicht geklappt. Bitte senden Sie Ihre Anfrage direkt an julian.witteler@gmail.com.';
         })
         .finally(function () {
           submitBtn.disabled = false;
