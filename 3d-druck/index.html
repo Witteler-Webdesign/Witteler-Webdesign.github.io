@@ -49,6 +49,8 @@
         <form id="print-form" class="shop-layout" action="https://formsubmit.co/julian.witteler@gmail.com" method="POST" enctype="multipart/form-data">
           <input type="hidden" name="_subject" value="Neue 3D-Druck-Anfrage über witteler-webdesign.de">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_replyto" id="p-replyto" value="">
           <input type="hidden" name="Versandkosten_berechnet" id="hidden-shipping" value="0 € (Abholung in Lüdinghausen)">
           <input type="hidden" name="Richtpreis_gesamt" id="hidden-total" value="ab 5 €">
 
@@ -128,7 +130,7 @@
                 </div>
 
                 <label class="upload-zone" id="photo-dropzone" for="photo-file">
-                  <input class="upload-input-hidden" type="file" id="photo-file" name="attachment" accept="image/*,.pdf" multiple disabled>
+                  <input class="upload-input-hidden" type="file" id="photo-file" name="attachment[]" accept="image/*,.pdf" multiple disabled>
                   <span class="upload-icon" aria-hidden="true">
                     <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -346,7 +348,11 @@
 
             var metaSpan = document.createElement('span');
             metaSpan.className = 'upload-item-meta';
-            metaSpan.textContent = (f.size / (1024 * 1024)).toFixed(2) + ' MB';
+            if (f.size < 1024 * 1024) {
+              metaSpan.textContent = Math.max(1, Math.round(f.size / 1024)) + ' KB';
+            } else {
+              metaSpan.textContent = (f.size / (1024 * 1024)).toFixed(2) + ' MB';
+            }
 
             var removeBtn = document.createElement('button');
             removeBtn.type = 'button';
@@ -419,10 +425,30 @@
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Wird gesendet …';
         statusBox.className = 'form-status';
         statusBox.textContent = '';
+
+        var activeFileInput = document.getElementById('mode-design').checked ? photoFileInput : stlFileInput;
+        var totalBytes = 0;
+        if (activeFileInput && activeFileInput.files) {
+          Array.prototype.forEach.call(activeFileInput.files, function (f) {
+            totalBytes += f.size;
+          });
+        }
+        if (totalBytes > 5 * 1024 * 1024) {
+          statusBox.className = 'form-status is-error';
+          statusBox.textContent = 'Die ausgewählten Dateien sind zusammen größer als 5 MB. Bitte entfernen Sie große Dateien und vermerken Sie diese kurz im Textfeld – ich melde mich dann per E-Mail.';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird gesendet …';
+
+        var emailInput = document.getElementById('p-email');
+        var replyToInput = document.getElementById('p-replyto');
+        if (emailInput && replyToInput) {
+          replyToInput.value = emailInput.value.trim();
+        }
 
         var data = new FormData(form);
         fetch('https://formsubmit.co/ajax/julian.witteler@gmail.com', {
@@ -430,9 +456,14 @@
           headers: { 'Accept': 'application/json' },
           body: data
         })
-        .then(function (res) { return res.json(); })
-        .then(function (json) {
-          if (json.success === 'true' || json.success === true) {
+        .then(function (res) {
+          return res.json().then(function (json) {
+            return { ok: res.ok, json: json };
+          });
+        })
+        .then(function (result) {
+          var json = result.json || {};
+          if (result.ok && (json.success === 'true' || json.success === true)) {
             statusBox.className = 'form-status is-success';
             statusBox.textContent = 'Vielen Dank! Ihre 3D-Druck-Anfrage wurde gesendet. Ich melde mich kurzfristig per E-Mail zur Abstimmung und mit dem Festpreis.';
             form.reset();
@@ -441,12 +472,21 @@
             updateMode();
             updateSummary();
           } else {
-            throw new Error('Fehler');
+            throw new Error(json.message || 'Fehler beim Senden');
           }
         })
-        .catch(function () {
+        .catch(function (err) {
+          console.warn('FormSubmit Fehler:', err);
+          var subject = encodeURIComponent('3D-Druck-Anfrage über witteler-webdesign.de');
+          var body = encodeURIComponent(
+            'Name: ' + (document.getElementById('p-name').value || '') + '\n' +
+            'E-Mail: ' + (document.getElementById('p-email').value || '') + '\n' +
+            'Ausführung: ' + (document.getElementById('mode-design').checked ? 'Eigenes Design' : 'Eigene STL-Datei') + '\n' +
+            'Richtpreis: ' + (hiddenTotal.value || '') + '\n\n' +
+            (document.getElementById('p-note').value || '')
+          );
           statusBox.className = 'form-status is-error';
-          statusBox.textContent = 'Das automatische Senden hat gerade nicht geklappt. Bitte senden Sie Ihre Anfrage direkt an julian.witteler@gmail.com.';
+          statusBox.innerHTML = 'Das automatische Senden hat gerade nicht geklappt. <a href="mailto:julian.witteler@gmail.com?subject=' + subject + '&body=' + body + '">Klicken Sie hier, um die Anfrage direkt per E-Mail zu senden</a> (bitte Datei ggf. anhängen).';
         })
         .finally(function () {
           submitBtn.disabled = false;

@@ -65,6 +65,8 @@
           <form id="contact-form" action="https://formsubmit.co/julian.witteler@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="Neue Kontaktanfrage über witteler-webdesign.de">
             <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_replyto" id="c-replyto" value="">
 
             <div class="field">
               <label for="c-name">Name *</label>
@@ -139,25 +141,46 @@
         statusBox.className = 'form-status';
         statusBox.textContent = '';
 
+        var emailInput = document.getElementById('c-email');
+        var replyToInput = document.getElementById('c-replyto');
+        if (emailInput && replyToInput) {
+          replyToInput.value = emailInput.value.trim();
+        }
+
         var data = new FormData(form);
         fetch('https://formsubmit.co/ajax/julian.witteler@gmail.com', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
           body: data
         })
-        .then(function (res) { return res.json(); })
-        .then(function (json) {
-          if (json.success === 'true' || json.success === true) {
+        .then(function (res) {
+          return res.json().then(function (json) {
+            return { ok: res.ok, json: json };
+          });
+        })
+        .then(function (result) {
+          var json = result.json || {};
+          if (result.ok && (json.success === 'true' || json.success === true)) {
             statusBox.className = 'form-status is-success';
             statusBox.textContent = 'Vielen Dank! Ihre Anfrage wurde gesendet. Ich melde mich kurzfristig bei Ihnen.';
             form.reset();
           } else {
-            throw new Error('Fehler');
+            throw new Error(json.message || 'Fehler beim Senden');
           }
         })
-        .catch(function () {
+        .catch(function (err) {
+          console.warn('FormSubmit Fehler:', err);
+          var subject = encodeURIComponent('Kontaktanfrage über witteler-webdesign.de');
+          var body = encodeURIComponent(
+            'Name: ' + (document.getElementById('c-name').value || '') + '\n' +
+            'Thema: ' + (document.getElementById('c-thema').value || '') + '\n' +
+            'Stadt: ' + (document.getElementById('c-stadt').value || '') + '\n' +
+            'E-Mail: ' + (document.getElementById('c-email').value || '') + '\n' +
+            'Telefon: ' + (document.getElementById('c-tel').value || '-') + '\n\n' +
+            (document.getElementById('c-beschreibung').value || '')
+          );
           statusBox.className = 'form-status is-error';
-          statusBox.textContent = 'Das automatische Senden hat gerade nicht geklappt. Bitte schreiben Sie direkt an julian.witteler@gmail.com oder rufen Sie an.';
+          statusBox.innerHTML = 'Das automatische Senden hat gerade nicht geklappt. <a href="mailto:julian.witteler@gmail.com?subject=' + subject + '&body=' + body + '">Klicken Sie hier, um die Anfrage direkt per E-Mail zu senden</a> oder rufen Sie an.';
         })
         .finally(function () {
           submitBtn.disabled = false;
