@@ -22,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -33,6 +34,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 img {
@@ -860,18 +862,156 @@ a.card:hover {
     grid-template-columns: 1fr;
   }
 
+  .hero-grid {
+    gap: 1.75rem;
+  }
+
   .option-grid-3 {
     grid-template-columns: 1fr;
   }
 
   .hero-logo-card {
     order: -1;
-    max-width: 220px;
-    padding: 1.25rem;
+    max-width: 180px;
+    margin: 0 auto;
+    padding: 1rem;
   }
 
   .summary-card {
     position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    min-height: auto;
+    padding: 0.85rem 0;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .site-nav ul {
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .site-nav a {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.92rem;
+    min-height: 40px;
+  }
+
+  .site-nav a.nav-cta {
+    margin-left: 0;
+  }
+
+  h1 {
+    font-size: clamp(1.65rem, 6.5vw, 2.15rem);
+    margin-bottom: 0.85rem;
+  }
+
+  h2 {
+    font-size: clamp(1.3rem, 5vw, 1.55rem);
+  }
+
+  .hero {
+    padding: 2rem 0 2.5rem;
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .hero-actions .btn,
+  .form-card .btn,
+  #print-submit,
+  main .btn-primary {
+    width: 100%;
+  }
+
+  .section {
+    padding: 2.25rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-header {
+    padding: 2rem 0 1.25rem;
+  }
+
+  .page-header p {
+    font-size: 1rem;
+  }
+
+  .card,
+  .step-card,
+  .service-group,
+  .shop-panel,
+  .summary-card,
+  .contact-card,
+  .form-card,
+  .legal-card {
+    padding: 1.25rem;
+  }
+
+  .card-footer {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.8rem 0;
+  }
+
+  .price-row-value {
+    white-space: normal;
+  }
+
+  .file-drop {
+    padding: 0.9rem 1rem;
+  }
+
+  .file-hint,
+  .contact-value,
+  .legal-card a {
+    overflow-wrap: anywhere;
+  }
+
+  .summary-list li {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
   }
 }
 
