@@ -159,6 +159,55 @@ a {
   color: #FFFFFF;
 }
 
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background-color: var(--surface-muted);
+}
+
+.nav-toggle-icon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
+
+.nav-toggle-icon span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 180ms var(--ease-out), opacity 180ms ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
 /* Typografie */
 h1,
 h2,
@@ -288,6 +337,54 @@ p {
   font-size: 0.9rem;
   color: var(--muted);
   margin-bottom: 0;
+}
+
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.highlight-card {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--navy);
+}
+
+.highlight-card-accent {
+  border-left-color: var(--accent);
+  background-color: #FFFDF8;
+}
+
+.highlight-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+
+.highlight-card-accent .highlight-tag {
+  color: #9A5B00;
+}
+
+.highlight-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.25rem;
+}
+
+.highlight-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.45;
 }
 
 /* Sections */
@@ -588,6 +685,230 @@ p {
 
 .info-banner p:last-child {
   margin-bottom: 0;
+}
+
+/* Leistungen – moderner Leistungskatalog */
+.catalog-section {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.catalog-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.catalog-head h2 {
+  margin-bottom: 0.25rem;
+}
+
+.catalog-head p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.catalog-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  background-color: var(--surface-muted);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.catalog-item {
+  background-color: var(--bg);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.catalog-item-title {
+  font-weight: 600;
+  font-size: 0.97rem;
+  color: var(--ink);
+  display: block;
+}
+
+.catalog-item-sub {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.catalog-price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.catalog-price-val {
+  display: block;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.catalog-price-note {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.catalog-subblock {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--ring);
+}
+
+.catalog-subhead {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.25rem;
+}
+
+.catalog-subdesc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+.rates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.rate-box {
+  background-color: var(--surface-muted);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+/* 3D-Druck 2-Schritte-Flow & Beispiele */
+.examples-top {
+  margin-bottom: 2rem;
+}
+
+.examples-top .section-header {
+  margin-bottom: 1.15rem;
+}
+
+.shop-single {
+  max-width: 780px;
+}
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--muted);
+}
+
+.step-pill.is-active {
+  background-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.review-card {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.review-card[hidden],
+.shop-panel[hidden] {
+  display: none;
+}
+
+.review-list {
+  list-style: none;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  border-top: 1px solid var(--ring);
+}
+
+.review-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ring);
+  font-size: 0.96rem;
+}
+
+.review-key {
+  color: var(--muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.review-val {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.review-total-row {
+  background-color: var(--surface-muted);
+  padding: 0.85rem 1rem !important;
+  border-radius: 8px;
+  border-bottom: none !important;
+  margin-top: 0.5rem;
+  font-size: 1.05rem !important;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
 }
 
 /* 3D-Druck Shop-Konfigurator */
@@ -1236,7 +1557,7 @@ p {
   position: fixed;
   right: 1.25rem;
   bottom: 1.25rem;
-  z-index: 200;
+  z-index: 9999;
   width: min(410px, calc(100vw - 2rem));
   background-color: var(--surface);
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
@@ -1282,7 +1603,9 @@ p {
   .shop-layout,
   .contact-layout,
   .about-layout,
-  .examples-grid {
+  .catalog-grid,
+  .rates-grid,
+  .hero-highlights {
     grid-template-columns: 1fr;
   }
 
@@ -1316,6 +1639,55 @@ p {
   }
 }
 
+@media (max-width: 720px) {
+  .header-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 64px;
+    padding: 0.65rem 0;
+  }
+
+  .brand {
+    justify-content: flex-start;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--ring);
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .site-nav a {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.98rem;
+    min-height: 44px;
+  }
+
+  .site-nav a.nav-cta {
+    margin-left: 0;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 600px) {
   body {
     font-size: 1rem;
@@ -1327,31 +1699,61 @@ p {
     padding: 0 1rem;
   }
 
-  .header-inner {
+  .examples-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .example-card {
+    padding: 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .example-photo-placeholder {
+    padding: 0.4rem;
+    font-size: 0.72rem;
+    gap: 0.25rem;
+  }
+
+  .example-photo-placeholder svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .example-caption {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .example-sub {
+    display: none;
+  }
+
+  .catalog-section,
+  .review-card {
+    padding: 1.15rem;
+  }
+
+  .catalog-item,
+  .rate-box,
+  .review-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .catalog-price,
+  .review-val {
+    text-align: left;
+  }
+
+  .review-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.75rem;
-    min-height: auto;
-    padding: 0.85rem 0;
   }
 
-  .brand {
-    justify-content: center;
-  }
-
-  .site-nav ul {
-    justify-content: center;
-    gap: 0.35rem;
-  }
-
-  .site-nav a {
-    padding: 0.45rem 0.7rem;
-    font-size: 0.92rem;
-    min-height: 40px;
-  }
-
-  .site-nav a.nav-cta {
-    margin-left: 0;
+  .review-actions .btn {
+    width: 100%;
   }
 
   h1 {

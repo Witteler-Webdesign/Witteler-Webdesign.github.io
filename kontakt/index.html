@@ -18,7 +18,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#hauptinhalt">Zum Hauptinhalt springen</a>
@@ -34,7 +34,12 @@
         <span>Witteler IT-Service</span>
       </a>
 
-      <nav class="site-nav" aria-label="Hauptnavigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü öffnen">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menü</span>
+      </button>
+
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <ul>
           <li><a href="/">Start</a></li>
           <li><a href="/leistungen/">Leistungen</a></li>
@@ -140,7 +145,7 @@
     </div>
   </footer>
 
-  <script src="/consent.js?v=1"></script>
+  <script src="/consent.js?v=2"></script>
 
   <script src="https://forminit.com/sdk/v1/forminit.js"></script>
   <script>

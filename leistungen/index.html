@@ -18,7 +18,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#hauptinhalt">Zum Hauptinhalt springen</a>
@@ -34,7 +34,12 @@
         <span>Witteler IT-Service</span>
       </a>
 
-      <nav class="site-nav" aria-label="Hauptnavigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü öffnen">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menü</span>
+      </button>
+
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <ul>
           <li><a href="/">Start</a></li>
           <li><a href="/leistungen/" aria-current="page">Leistungen</a></li>
@@ -58,98 +63,168 @@
 
     <section class="section" style="padding-top: 1rem;">
       <div class="container">
-        <article id="pc-hilfe" class="service-group">
-          <div class="service-group-head">
-            <h2>PC-Hilfe vor Ort</h2>
-            <p>Hausbesuch in Lüdinghausen und den Nachbarorten</p>
+        <article id="pc-hilfe" class="catalog-section">
+          <div class="catalog-head">
+            <div>
+              <h2>PC-Hilfe vor Ort</h2>
+              <p>Hausbesuch in Lüdinghausen und den Nachbarorten – wählen Sie ein Festpreispaket oder individuelle Hilfe nach Zeit.</p>
+            </div>
+            <span class="catalog-badge">Festpreise komplett inklusive</span>
           </div>
-          <ul class="price-list">
-            <li class="price-row">
-              <span class="price-row-label">
-                Stundensatz
-                <span class="price-row-sub">Faire Abrechnung in 15-Minuten-Schritten</span>
-              </span>
-              <span class="price-row-value">40 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">Anfahrt innerhalb von Lüdinghausen</span>
-              <span class="price-row-value">0 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">
-                Anfahrt Nachbarorte
-                <span class="price-row-sub">Senden, Nordkirchen, Olfen, Ascheberg, Selm, Dülmen, Coesfeld u. a.</span>
-              </span>
-              <span class="price-row-value">5 – 10 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">Drucker einrichten (Festpreis)</span>
-              <span class="price-row-value">35 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">E-Mail-Konto einrichten (Festpreis)</span>
-              <span class="price-row-value">35 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">WLAN / Router einrichten oder verbessern (Festpreis)</span>
-              <span class="price-row-value">45 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">Handy oder Tablet einrichten, Daten übertragen (Festpreis)</span>
-              <span class="price-row-value">45 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">Langsamer PC: Aufräumen, Virencheck, Updates (Festpreis)</span>
-              <span class="price-row-value">59 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">Windows neu aufsetzen inklusive Datensicherung (Festpreis)</span>
-              <span class="price-row-value">89 €</span>
-            </li>
-          </ul>
+
+          <h3 class="catalog-subhead">Komplettpakete zum Festpreis</h3>
+          <p class="catalog-subdesc">Bei diesen Leistungen zahlen Sie nur den genannten Festpreis – unabhängig von der Dauer, kein Stundensatz extra.</p>
+
+          <div class="catalog-grid">
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">Drucker einrichten</span>
+                <span class="catalog-item-sub">Anschluss, WLAN-Verbindung &amp; Testdruck</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">35 €</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">E-Mail-Konto einrichten</span>
+                <span class="catalog-item-sub">Einrichtung auf PC, Handy oder Tablet</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">35 €</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">WLAN / Router einrichten oder verbessern</span>
+                <span class="catalog-item-sub">Stabile Verbindung &amp; sichere Einstellungen</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">45 €</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">Handy oder Tablet einrichten</span>
+                <span class="catalog-item-sub">Ersteinrichtung &amp; Daten übertragen</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">45 €</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">Langsamer PC: Aufräumen &amp; Check</span>
+                <span class="catalog-item-sub">Aufräumen, Virencheck &amp; wichtige Updates</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">59 €</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">Windows neu aufsetzen</span>
+                <span class="catalog-item-sub">Saubere Neuinstallation inklusive Datensicherung</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">89 €</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="catalog-subblock">
+            <h3 class="catalog-subhead">Individuelle Hilfe nach Zeit &amp; Anfahrt</h3>
+            <p class="catalog-subdesc">Für allgemeine oder individuelle Fragen, die kein Festpreispaket sind.</p>
+            <div class="rates-grid">
+              <div class="rate-box">
+                <div>
+                  <span class="catalog-item-title">Stundensatz</span>
+                  <span class="catalog-item-sub">Für allgemeine und individuelle Hilfe nach Zeit</span>
+                </div>
+                <span class="catalog-price-val">ca. 40 €</span>
+              </div>
+              <div class="rate-box">
+                <div>
+                  <span class="catalog-item-title">Anfahrt Nachbarorte</span>
+                  <span class="catalog-item-sub">Senden, Nordkirchen, Olfen, Ascheberg, Selm, Dülmen, Coesfeld u. a.</span>
+                </div>
+                <span class="catalog-price-val">5 – 10 €</span>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article id="ki-einstieg" class="service-group">
-          <div class="service-group-head">
-            <h2>KI-Einstieg</h2>
-            <p>Verständlich erklärt – ganz ohne Vorkenntnisse</p>
+        <article id="ki-einstieg" class="catalog-section">
+          <div class="catalog-head">
+            <div>
+              <h2>KI-Einstieg</h2>
+              <p>Verständlich erklärt – ganz ohne Vorkenntnisse</p>
+            </div>
           </div>
-          <ul class="price-list">
-            <li class="price-row">
-              <span class="price-row-label">Einzeltermin bei Ihnen zu Hause (60 Minuten)</span>
-              <span class="price-row-value">45 €</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">
-                Gruppenkurs (90 Minuten, 3 bis 6 Personen)
-                <span class="price-row-sub">Preis pro Person</span>
-              </span>
-              <span class="price-row-value">20 €</span>
-            </li>
-          </ul>
+          <div class="catalog-grid">
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">Einzeltermin bei Ihnen zu Hause</span>
+                <span class="catalog-item-sub">60 Minuten persönliche Einführung in Ihrem Tempo</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">45 €</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">Gruppenkurs (3 bis 6 Personen)</span>
+                <span class="catalog-item-sub">90 Minuten – Preis pro Person</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">20 €</span>
+                <span class="catalog-price-note">pro Person</span>
+              </div>
+            </div>
+          </div>
         </article>
 
-        <article id="firmen" class="service-group">
-          <div class="service-group-head">
-            <h2>Für Firmen und Läden</h2>
-            <p>Praxisnahe Lösungen für kleine Betriebe und Handwerker</p>
+        <article id="firmen" class="catalog-section">
+          <div class="catalog-head">
+            <div>
+              <h2>Für Firmen und Läden</h2>
+              <p>Praxisnahe Lösungen für kleine Betriebe und Handwerker</p>
+            </div>
           </div>
-          <ul class="price-list">
-            <li class="price-row">
-              <span class="price-row-label">
-                KI-Beratung &amp; Automatisierung
-                <span class="price-row-sub">Angebote, E-Mails, Rechnungen und Abläufe vereinfachen</span>
-              </span>
-              <span class="price-row-value">Festpreis nach Gespräch</span>
-            </li>
-            <li class="price-row">
-              <span class="price-row-label">
-                Software &amp; Webseiten
-                <span class="price-row-sub">Kleine Programme (z. B. Lagersystem), Webseiten, optional Wartungsvertrag</span>
-              </span>
-              <span class="price-row-value">Festpreis nach Gespräch</span>
-            </li>
-          </ul>
+          <div class="catalog-grid">
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">KI-Beratung &amp; Automatisierung</span>
+                <span class="catalog-item-sub">Angebote, E-Mails, Rechnungen und Abläufe vereinfachen</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">nach Gespräch</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+            <div class="catalog-item">
+              <div>
+                <span class="catalog-item-title">Software &amp; Webseiten</span>
+                <span class="catalog-item-sub">Kleine Programme (z. B. Lagersystem), Webseiten, optional Wartungsvertrag</span>
+              </div>
+              <div class="catalog-price">
+                <span class="catalog-price-val">nach Gespräch</span>
+                <span class="catalog-price-note">Festpreis</span>
+              </div>
+            </div>
+          </div>
         </article>
 
         <div class="info-banner">
@@ -175,6 +250,6 @@
       </nav>
     </div>
   </footer>
-  <script src="/consent.js?v=1"></script>
+  <script src="/consent.js?v=2"></script>
 </body>
 </html>

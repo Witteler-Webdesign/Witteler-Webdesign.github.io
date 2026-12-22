@@ -18,7 +18,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=8">
+  <link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#hauptinhalt">Zum Hauptinhalt springen</a>
@@ -34,7 +34,12 @@
         <span>Witteler IT-Service</span>
       </a>
 
-      <nav class="site-nav" aria-label="Hauptnavigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü öffnen">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menü</span>
+      </button>
+
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <ul>
           <li><a href="/">Start</a></li>
           <li><a href="/leistungen/">Leistungen</a></li>
@@ -59,203 +64,10 @@
 
     <section class="section" style="padding-top: 1rem;">
       <div class="container">
-        <form id="print-form" class="shop-layout" action="https://forminit.com/f/i2gccn26a1o" method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="fi-text-formular" value="3D-Druck-Anfrage">
-          <input type="hidden" name="fi-text-versandkosten" id="hidden-shipping" value="0 € (Abholung in Lüdinghausen)">
-          <input type="hidden" name="fi-text-richtpreis" id="hidden-total" value="ab 5 €">
-
-          <div class="shop-panel">
-            <div class="shop-step">
-              <div class="shop-step-title">1. Größe wählen</div>
-              <div class="option-grid-3">
-                <div class="choice-card">
-                  <input type="radio" name="fi-radio-groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="5" data-ship-label="Päckchen" checked>
-                  <label class="choice-label" for="size-s">
-                    <span class="choice-title">Klein</span>
-                    <span class="choice-desc">bis ca. 6 cm (z. B. Clip, Anhänger, kleine Halterung)</span>
-                    <span class="choice-price">ab 5 €</span>
-                  </label>
-                </div>
-
-                <div class="choice-card">
-                  <input type="radio" name="fi-radio-groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="Päckchen">
-                  <label class="choice-label" for="size-m">
-                    <span class="choice-title">Mittel</span>
-                    <span class="choice-desc">bis ca. 12 cm (z. B. Handyhalter, Ersatzteil, Haken)</span>
-                    <span class="choice-price">ab 12 €</span>
-                  </label>
-                </div>
-
-                <div class="choice-card">
-                  <input type="radio" name="fi-radio-groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="8" data-ship-label="Paket">
-                  <label class="choice-label" for="size-l">
-                    <span class="choice-title">Groß</span>
-                    <span class="choice-desc">bis ca. 20 × 20 × 22 cm (z. B. Gehäuse, Box, Regalhalter)</span>
-                    <span class="choice-price">ab 25 €</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <div class="shop-step">
-              <div class="shop-step-title">2. Druckdatei oder eigenes Design</div>
-              <div class="option-grid-2">
-                <div class="choice-card">
-                  <input type="radio" name="fi-radio-ausfuehrung" id="mode-stl" value="Eigene STL-Datei" checked>
-                  <label class="choice-label" for="mode-stl">
-                    <span class="choice-title">Ich habe eine eigene Datei</span>
-                    <span class="choice-desc">STL, 3MF, OBJ oder STEP direkt hochladen</span>
-                  </label>
-                </div>
-
-                <div class="choice-card">
-                  <input type="radio" name="fi-radio-ausfuehrung" id="mode-design" value="Eigenes Design anfertigen lassen">
-                  <label class="choice-label" for="mode-design">
-                    <span class="choice-title">Ich möchte ein eigenes Design</span>
-                    <span class="choice-desc">Ich entwerfe Ihr Teil nach Ihrer Beschreibung &amp; Fotos</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="mode-panel" id="panel-stl">
-                <label class="upload-zone" id="stl-dropzone" for="stl-file">
-                  <input class="upload-input-hidden" type="file" id="stl-file" name="fi-file-stl" accept=".stl,.3mf,.obj,.step,.stp">
-                  <span class="upload-icon" aria-hidden="true">
-                    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="7 10 12 15 17 10"/>
-                      <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                  </span>
-                  <span class="upload-title"><strong>Datei auswählen</strong> oder hierher ziehen.</span>
-                  <span class="file-hint">Formate: .stl, .3mf, .obj, .step (falls größer als 5 MB, gern unten im Text vermerken).</span>
-                </label>
-                <ul class="upload-list" id="stl-file-list" aria-live="polite"></ul>
-              </div>
-
-              <div class="mode-panel" id="panel-design" hidden>
-                <div class="field">
-                  <label for="design-desc">Beschreibung, Maße &amp; Wünsche *</label>
-                  <textarea id="design-desc" name="fi-text-designbeschreibung" placeholder="Beschreiben Sie hier genau, was Sie brauchen: wofür das Teil gedacht ist, ungefähre Maße (z. B. 8 × 5 × 2 cm), gewünschte Form, Löcher, Befestigung oder Menge."></textarea>
-                </div>
-
-                <label class="upload-zone" id="photo-dropzone" for="photo-file">
-                  <input class="upload-input-hidden" type="file" id="photo-file" name="fi-file-fotos[]" accept="image/*,.pdf" multiple disabled>
-                  <span class="upload-icon" aria-hidden="true">
-                    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="7 10 12 15 17 10"/>
-                      <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                  </span>
-                  <span class="upload-title"><strong>Fotos auswählen</strong> oder hierher ziehen.</span>
-                  <span class="file-hint">Sehr gern Fotos vom kaputten Teil, einer Skizze mit Maßen oder dem Einsatzort (.jpg, .png, .pdf).</span>
-                </label>
-                <ul class="upload-list" id="photo-file-list" aria-live="polite"></ul>
-
-                <div class="design-note-box">
-                  <p><strong>Erst Rücksprache, dann Druck:</strong> Es wird nicht direkt produziert. Nach Ihrer Anfrage melde ich mich persönlich bei Ihnen, um Design, Maße und den genauen Festpreis abzustimmen.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="shop-step">
-              <div class="shop-step-title">3. Abholung oder Versand</div>
-              <div class="option-grid-2">
-                <div class="choice-card">
-                  <input type="radio" name="fi-radio-lieferart" id="del-pickup" value="Persönlich abholen in Lüdinghausen" checked>
-                  <label class="choice-label" for="del-pickup">
-                    <span class="choice-title">Persönlich abholen</span>
-                    <span class="choice-desc">Direkt in Lüdinghausen</span>
-                    <span class="choice-price">0 €</span>
-                  </label>
-                </div>
-
-                <div class="choice-card">
-                  <input type="radio" name="fi-radio-lieferart" id="del-ship" value="Versand innerhalb Deutschlands">
-                  <label class="choice-label" for="del-ship">
-                    <span class="choice-title">Versand (Deutschland)</span>
-                    <span class="choice-desc" id="ship-type-desc">Automatisch passend zur Größe (Päckchen)</span>
-                    <span class="choice-price" id="ship-price-label">+ 5 €</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <div class="shop-step">
-              <div class="shop-step-title">4. Ihre Kontaktdaten</div>
-              <div class="field">
-                <label for="p-name">Ihr Name *</label>
-                <input id="p-name" name="fi-sender-fullName" type="text" required autocomplete="name">
-              </div>
-              <div class="field">
-                <label for="p-email">Ihre E-Mail-Adresse *</label>
-                <input id="p-email" name="fi-sender-email" type="email" required autocomplete="email">
-              </div>
-              <div class="field">
-                <label for="p-note">Hinweise / Designanpassung (optional)</label>
-                <textarea id="p-note" name="fi-text-hinweise" placeholder="z. B. gewünschte Menge, Maße, Link zum Modell oder Wunsch nach Designanpassung"></textarea>
-              </div>
-
-              <label class="checkbox-row">
-                <input type="checkbox" name="fi-checkbox-datenschutz" value="yes" required>
-                <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gemäß der <a href="/datenschutz/">Datenschutzerklärung</a> verarbeitet werden.</span>
-              </label>
-
-              <button class="btn btn-primary" type="submit" id="print-submit">3D-Druck-Anfrage absenden</button>
-              <div class="form-status" id="print-status" role="status" aria-live="polite"></div>
-            </div>
-          </div>
-
-          <aside class="summary-card" aria-label="Zusammenfassung">
-            <h3>Ihre Übersicht</h3>
-            <div class="spec-tags">
-              <span class="spec-tag">Material: PLA</span>
-              <span class="spec-tag">Farbe aktuell: Schwarz</span>
-            </div>
-
-            <ul class="summary-list">
-              <li>
-                <span>Größe</span>
-                <span class="tabular" id="sum-size">Klein</span>
-              </li>
-              <li>
-                <span>Ausführung</span>
-                <span class="tabular" id="sum-mode">Eigene Datei</span>
-              </li>
-              <li>
-                <span>Druckpreis</span>
-                <span class="tabular" id="sum-base">ab 5 €</span>
-              </li>
-              <li>
-                <span>Lieferung</span>
-                <span class="tabular" id="sum-ship">0 € (Abholung)</span>
-              </li>
-              <li>
-                <span>Richtpreis gesamt</span>
-                <span class="tabular" id="sum-total">ab 5 €</span>
-              </li>
-            </ul>
-
-            <p class="file-hint" style="margin-bottom: 0.75rem;">
-              <strong>Kein Direktdruck:</strong> Nach Ihrer Anfrage trete ich zunächst persönlich mit Ihnen in Kontakt, um alles abzustimmen.
-            </p>
-            <p class="file-hint" style="margin-bottom: 0.75rem;">
-              <strong>Design &amp; Anpassungen:</strong> Individuelles Design oder Anpassungen nach kleinem Aufpreis – den genauen Festpreis stimmen wir vorab persönlich ab.
-            </p>
-            <p class="file-hint" style="margin-bottom: 0.75rem;">
-              <strong>Rechtliches:</strong> Gedruckt werden nur eigene Dateien oder Modelle mit passender Lizenz.
-            </p>
-            <p class="file-hint">
-              Der endgültige Festpreis richtet sich nach Gewicht, Druckdauer und eventuellem Designaufwand – Sie erhalten ihn vor dem Druck zur Freigabe.
-            </p>
-          </aside>
-        </form>
-
-        <div class="examples-section" aria-labelledby="beispiele-titel">
+        <div class="examples-top" aria-labelledby="beispiele-titel">
           <div class="section-header">
             <h2 id="beispiele-titel">Beispiele aus dem Drucker</h2>
-            <p>Ein Eindruck davon, wie gedruckte Teile aussehen können – von kleinen Clips bis zu passgenauen Halterungen.</p>
+            <p>Klein, mittel oder groß – ein direkter Eindruck, wie gedruckte Teile aussehen können.</p>
           </div>
 
           <div class="examples-grid">
@@ -299,6 +111,222 @@
             </article>
           </div>
         </div>
+
+        <div id="konfigurator-start" class="shop-single">
+          <div class="step-indicator" aria-label="Fortschritt">
+            <span class="step-pill is-active" id="pill-step-1">1. Angaben</span>
+            <span aria-hidden="true">→</span>
+            <span class="step-pill" id="pill-step-2">2. Übersicht &amp; Absenden</span>
+          </div>
+
+          <form id="print-form" action="https://forminit.com/f/i2gccn26a1o" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="fi-text-formular" value="3D-Druck-Anfrage">
+            <input type="hidden" name="fi-text-versandkosten" id="hidden-shipping" value="0 € (Abholung in Lüdinghausen)">
+            <input type="hidden" name="fi-text-richtpreis" id="hidden-total" value="ab 5 €">
+
+            <div class="shop-panel" id="step-1-panel">
+              <div class="shop-step">
+                <div class="shop-step-title">1. Größe wählen</div>
+                <div class="option-grid-3">
+                  <div class="choice-card">
+                    <input type="radio" name="fi-radio-groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="5" data-ship-label="Päckchen" checked>
+                    <label class="choice-label" for="size-s">
+                      <span class="choice-title">Klein</span>
+                      <span class="choice-desc">bis ca. 6 cm (z. B. Clip, Anhänger, kleine Halterung)</span>
+                      <span class="choice-price">ab 5 €</span>
+                    </label>
+                  </div>
+
+                  <div class="choice-card">
+                    <input type="radio" name="fi-radio-groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="Päckchen">
+                    <label class="choice-label" for="size-m">
+                      <span class="choice-title">Mittel</span>
+                      <span class="choice-desc">bis ca. 12 cm (z. B. Handyhalter, Ersatzteil, Haken)</span>
+                      <span class="choice-price">ab 12 €</span>
+                    </label>
+                  </div>
+
+                  <div class="choice-card">
+                    <input type="radio" name="fi-radio-groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="8" data-ship-label="Paket">
+                    <label class="choice-label" for="size-l">
+                      <span class="choice-title">Groß</span>
+                      <span class="choice-desc">bis ca. 20 × 20 × 22 cm (z. B. Gehäuse, Box, Regalhalter)</span>
+                      <span class="choice-price">ab 25 €</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shop-step">
+                <div class="shop-step-title">2. Druckdatei oder eigenes Design</div>
+                <div class="option-grid-2">
+                  <div class="choice-card">
+                    <input type="radio" name="fi-radio-ausfuehrung" id="mode-stl" value="Eigene STL-Datei" checked>
+                    <label class="choice-label" for="mode-stl">
+                      <span class="choice-title">Ich habe eine eigene Datei</span>
+                      <span class="choice-desc">STL, 3MF, OBJ oder STEP direkt hochladen</span>
+                    </label>
+                  </div>
+
+                  <div class="choice-card">
+                    <input type="radio" name="fi-radio-ausfuehrung" id="mode-design" value="Eigenes Design anfertigen lassen">
+                    <label class="choice-label" for="mode-design">
+                      <span class="choice-title">Ich möchte ein eigenes Design</span>
+                      <span class="choice-desc">Ich entwerfe Ihr Teil nach Ihrer Beschreibung &amp; Fotos</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="mode-panel" id="panel-stl">
+                  <label class="upload-zone" id="stl-dropzone" for="stl-file">
+                    <input class="upload-input-hidden" type="file" id="stl-file" name="fi-file-stl" accept=".stl,.3mf,.obj,.step,.stp">
+                    <span class="upload-icon" aria-hidden="true">
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                      </svg>
+                    </span>
+                    <span class="upload-title"><strong>Datei auswählen</strong> oder hierher ziehen.</span>
+                    <span class="file-hint">Formate: .stl, .3mf, .obj, .step (falls größer als 5 MB, gern unten im Text vermerken).</span>
+                  </label>
+                  <ul class="upload-list" id="stl-file-list" aria-live="polite"></ul>
+                </div>
+
+                <div class="mode-panel" id="panel-design" hidden>
+                  <div class="field">
+                    <label for="design-desc">Beschreibung, Maße &amp; Wünsche *</label>
+                    <textarea id="design-desc" name="fi-text-designbeschreibung" placeholder="Beschreiben Sie hier genau, was Sie brauchen: wofür das Teil gedacht ist, ungefähre Maße (z. B. 8 × 5 × 2 cm), gewünschte Form, Löcher, Befestigung oder Menge."></textarea>
+                  </div>
+
+                  <label class="upload-zone" id="photo-dropzone" for="photo-file">
+                    <input class="upload-input-hidden" type="file" id="photo-file" name="fi-file-fotos[]" accept="image/*,.pdf" multiple disabled>
+                    <span class="upload-icon" aria-hidden="true">
+                      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                      </svg>
+                    </span>
+                    <span class="upload-title"><strong>Fotos auswählen</strong> oder hierher ziehen.</span>
+                    <span class="file-hint">Sehr gern Fotos vom kaputten Teil, einer Skizze mit Maßen oder dem Einsatzort (.jpg, .png, .pdf).</span>
+                  </label>
+                  <ul class="upload-list" id="photo-file-list" aria-live="polite"></ul>
+
+                  <div class="design-note-box">
+                    <p><strong>Erst Rücksprache, dann Druck:</strong> Es wird nicht direkt produziert. Nach Ihrer Anfrage melde ich mich persönlich bei Ihnen, um Design, Maße und den genauen Festpreis abzustimmen.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shop-step">
+                <div class="shop-step-title">3. Abholung oder Versand</div>
+                <div class="option-grid-2">
+                  <div class="choice-card">
+                    <input type="radio" name="fi-radio-lieferart" id="del-pickup" value="Persönlich abholen in Lüdinghausen" checked>
+                    <label class="choice-label" for="del-pickup">
+                      <span class="choice-title">Persönlich abholen</span>
+                      <span class="choice-desc">Direkt in Lüdinghausen</span>
+                      <span class="choice-price">0 €</span>
+                    </label>
+                  </div>
+
+                  <div class="choice-card">
+                    <input type="radio" name="fi-radio-lieferart" id="del-ship" value="Versand innerhalb Deutschlands">
+                    <label class="choice-label" for="del-ship">
+                      <span class="choice-title">Versand (Deutschland)</span>
+                      <span class="choice-desc" id="ship-type-desc">Automatisch passend zur Größe (Päckchen)</span>
+                      <span class="choice-price" id="ship-price-label">+ 5 €</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shop-step">
+                <div class="shop-step-title">4. Ihre Kontaktdaten</div>
+                <div class="field">
+                  <label for="p-name">Ihr Name *</label>
+                  <input id="p-name" name="fi-sender-fullName" type="text" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="p-email">Ihre E-Mail-Adresse *</label>
+                  <input id="p-email" name="fi-sender-email" type="email" required autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="p-note">Hinweise / Designanpassung (optional)</label>
+                  <textarea id="p-note" name="fi-text-hinweise" placeholder="z. B. gewünschte Menge, Maße, Link zum Modell oder Wunsch nach Designanpassung"></textarea>
+                </div>
+
+                <button class="btn btn-primary" type="button" id="to-review-btn">Weiter zur Übersicht →</button>
+                <div class="form-status" id="step1-status" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="review-card" id="step-2-panel" hidden>
+              <h2>Ihre Übersicht vor dem Absenden</h2>
+              <p class="file-hint">Bitte prüfen Sie Ihre Angaben kurz. Es wird noch nicht direkt gedruckt – Sie erhalten den endgültigen Festpreis vorab zur Freigabe.</p>
+
+              <div class="spec-tags" style="margin-top: 1rem;">
+                <span class="spec-tag">Material: PLA</span>
+                <span class="spec-tag">Farbe aktuell: Schwarz</span>
+              </div>
+
+              <ul class="review-list">
+                <li>
+                  <span class="review-key">Größe</span>
+                  <span class="review-val" id="rev-size">Klein</span>
+                </li>
+                <li>
+                  <span class="review-key">Ausführung</span>
+                  <span class="review-val" id="rev-mode">Eigene Datei</span>
+                </li>
+                <li>
+                  <span class="review-key">Dateien</span>
+                  <span class="review-val" id="rev-files">Keine Datei ausgewählt</span>
+                </li>
+                <li id="rev-design-row" hidden>
+                  <span class="review-key">Designbeschreibung</span>
+                  <span class="review-val" id="rev-design"></span>
+                </li>
+                <li>
+                  <span class="review-key">Lieferung</span>
+                  <span class="review-val" id="rev-ship">Persönlich abholen (0 €)</span>
+                </li>
+                <li>
+                  <span class="review-key">Name</span>
+                  <span class="review-val" id="rev-name"></span>
+                </li>
+                <li>
+                  <span class="review-key">E-Mail</span>
+                  <span class="review-val" id="rev-email"></span>
+                </li>
+                <li id="rev-note-row" hidden>
+                  <span class="review-key">Hinweise</span>
+                  <span class="review-val" id="rev-note"></span>
+                </li>
+                <li class="review-total-row">
+                  <span class="review-key">Richtpreis gesamt</span>
+                  <span class="review-val tabular" id="rev-total">ab 5 €</span>
+                </li>
+              </ul>
+
+              <p class="file-hint" style="margin-bottom: 1rem;">
+                <strong>Rechtliches:</strong> Gedruckt werden nur eigene Dateien oder Modelle mit passender Lizenz.
+              </p>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="p-consent" name="fi-checkbox-datenschutz" value="yes" required>
+                <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gemäß der <a href="/datenschutz/">Datenschutzerklärung</a> verarbeitet werden.</span>
+              </label>
+
+              <div class="review-actions">
+                <button class="btn btn-secondary" type="button" id="back-to-step1-btn">← Zurück &amp; ändern</button>
+                <button class="btn btn-primary" type="submit" id="print-submit">3D-Druck-Anfrage absenden</button>
+              </div>
+              <div class="form-status" id="print-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -315,7 +343,7 @@
     </div>
   </footer>
 
-  <script src="/consent.js?v=1"></script>
+  <script src="/consent.js?v=2"></script>
 
   <script src="https://forminit.com/sdk/v1/forminit.js"></script>
   <script>
@@ -342,15 +370,19 @@
       var designDesc = document.getElementById('design-desc');
       var stlFileInput = document.getElementById('stl-file');
       var photoFileInput = document.getElementById('photo-file');
-      var sumSize = document.getElementById('sum-size');
-      var sumMode = document.getElementById('sum-mode');
-      var sumBase = document.getElementById('sum-base');
-      var sumShip = document.getElementById('sum-ship');
-      var sumTotal = document.getElementById('sum-total');
       var shipPriceLabel = document.getElementById('ship-price-label');
       var shipTypeDesc = document.getElementById('ship-type-desc');
       var hiddenShip = document.getElementById('hidden-shipping');
       var hiddenTotal = document.getElementById('hidden-total');
+
+      var step1Panel = document.getElementById('step-1-panel');
+      var step2Panel = document.getElementById('step-2-panel');
+      var pillStep1 = document.getElementById('pill-step-1');
+      var pillStep2 = document.getElementById('pill-step-2');
+      var toReviewBtn = document.getElementById('to-review-btn');
+      var backBtn = document.getElementById('back-to-step1-btn');
+      var step1Status = document.getElementById('step1-status');
+      var configuratorStart = document.getElementById('konfigurator-start');
 
       function updateMode() {
         var isDesign = document.getElementById('mode-design').checked;
@@ -359,7 +391,6 @@
         stlFileInput.disabled = isDesign;
         photoFileInput.disabled = !isDesign;
         designDesc.required = isDesign;
-        sumMode.textContent = isDesign ? 'Eigenes Design' : 'Eigene Datei';
       }
 
       function updateSummary() {
@@ -369,13 +400,9 @@
         var base = parseInt(selectedSize.dataset.base, 10);
         var ship = parseInt(selectedSize.dataset.ship, 10);
         var shipType = selectedSize.dataset.shipLabel;
-        var sizeName = selectedSize.value.split(' ')[0];
 
         shipPriceLabel.textContent = '+ ' + ship + ' €';
         shipTypeDesc.textContent = 'Automatisch passend zur Größe (' + shipType + ')';
-
-        sumSize.textContent = sizeName;
-        sumBase.textContent = 'ab ' + base + ' €';
 
         var totalText = 'ab ' + (isShipping ? base + ship : base) + ' €';
         if (isDesign) {
@@ -383,17 +410,104 @@
         }
 
         if (isShipping) {
-          sumShip.textContent = ship + ' € (' + shipType + ')';
-          sumTotal.textContent = totalText;
           hiddenShip.value = ship + ' € (' + shipType + ')';
           hiddenTotal.value = totalText;
         } else {
-          sumShip.textContent = '0 € (Abholung)';
-          sumTotal.textContent = totalText;
           hiddenShip.value = '0 € (Abholung in Lüdinghausen)';
           hiddenTotal.value = totalText;
         }
       }
+
+      function populateReview() {
+        var selectedSize = document.querySelector('input[name="fi-radio-groesse"]:checked');
+        var isDesign = document.getElementById('mode-design').checked;
+        var isShipping = document.getElementById('del-ship').checked;
+        var ship = parseInt(selectedSize.dataset.ship, 10);
+        var shipType = selectedSize.dataset.shipLabel;
+
+        document.getElementById('rev-size').textContent = selectedSize.value + ' (ab ' + selectedSize.dataset.base + ' €)';
+        document.getElementById('rev-mode').textContent = isDesign ? 'Eigenes Design' : 'Eigene Datei';
+
+        var activeInput = isDesign ? photoFileInput : stlFileInput;
+        var filesText = 'Keine Datei ausgewählt';
+        if (activeInput && activeInput.files && activeInput.files.length > 0) {
+          filesText = Array.prototype.map.call(activeInput.files, function (f) {
+            var sizeStr = f.size < 1024 * 1024
+              ? Math.max(1, Math.round(f.size / 1024)) + ' KB'
+              : (f.size / (1024 * 1024)).toFixed(2) + ' MB';
+            return f.name + ' (' + sizeStr + ')';
+          }).join(', ');
+        }
+        document.getElementById('rev-files').textContent = filesText;
+
+        var designRow = document.getElementById('rev-design-row');
+        if (isDesign && designDesc.value.trim()) {
+          designRow.hidden = false;
+          document.getElementById('rev-design').textContent = designDesc.value.trim();
+        } else {
+          designRow.hidden = true;
+        }
+
+        document.getElementById('rev-ship').textContent = isShipping
+          ? 'Versand (' + shipType + ', + ' + ship + ' €)'
+          : 'Persönlich abholen in Lüdinghausen (0 €)';
+        document.getElementById('rev-name').textContent = document.getElementById('p-name').value.trim();
+        document.getElementById('rev-email').textContent = document.getElementById('p-email').value.trim();
+
+        var noteVal = document.getElementById('p-note').value.trim();
+        var noteRow = document.getElementById('rev-note-row');
+        if (noteVal) {
+          noteRow.hidden = false;
+          document.getElementById('rev-note').textContent = noteVal;
+        } else {
+          noteRow.hidden = true;
+        }
+
+        document.getElementById('rev-total').textContent = hiddenTotal.value;
+      }
+
+      function showStep(step) {
+        var isStep2 = step === 2;
+        step1Panel.hidden = isStep2;
+        step2Panel.hidden = !isStep2;
+        pillStep1.classList.toggle('is-active', !isStep2);
+        pillStep2.classList.toggle('is-active', isStep2);
+        if (configuratorStart) {
+          configuratorStart.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      toReviewBtn.addEventListener('click', function () {
+        step1Status.className = 'form-status';
+        step1Status.textContent = '';
+
+        var requiredFields = step1Panel.querySelectorAll('input[required], textarea[required]');
+        for (var i = 0; i < requiredFields.length; i++) {
+          if (!requiredFields[i].checkValidity()) {
+            requiredFields[i].reportValidity();
+            return;
+          }
+        }
+
+        var activeInput = document.getElementById('mode-design').checked ? photoFileInput : stlFileInput;
+        var totalBytes = 0;
+        if (activeInput && activeInput.files) {
+          Array.prototype.forEach.call(activeInput.files, function (f) { totalBytes += f.size; });
+        }
+        if (totalBytes > 24 * 1024 * 1024) {
+          step1Status.className = 'form-status is-error';
+          step1Status.textContent = 'Die ausgewählten Dateien sind zusammen größer als 24 MB. Bitte entfernen Sie große Dateien und vermerken Sie diese kurz im Textfeld.';
+          return;
+        }
+
+        updateSummary();
+        populateReview();
+        showStep(2);
+      });
+
+      backBtn.addEventListener('click', function () {
+        showStep(1);
+      });
 
       sizeInputs.forEach(function (el) { el.addEventListener('change', updateSummary); });
       delInputs.forEach(function (el) { el.addEventListener('change', updateSummary); });
@@ -509,16 +623,6 @@
         for (var k of ['fi-sender-fullName', 'fi-sender-firstName', 'fi-sender-lastName']) {
           var v = fd.get(k);
           if (typeof v === 'string') fd.set(k, v.replace(/[\u2018\u2019]/g, "'"));
-        }
-
-        var totalBytes = 0;
-        for (var value of fd.values()) {
-          if (value instanceof File) totalBytes += value.size;
-        }
-        if (totalBytes > 24 * 1024 * 1024) {
-          statusBox.className = 'form-status is-error';
-          statusBox.textContent = 'Die ausgewählten Dateien sind zusammen größer als 24 MB. Bitte entfernen Sie große Dateien und vermerken Sie diese kurz im Textfeld – ich melde mich dann per E-Mail.';
-          return;
         }
 
         statusBox.className = 'form-status';
