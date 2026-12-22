@@ -108,7 +108,7 @@
                 <div class="shop-step-title">1. Größe wählen</div>
                 <div class="option-grid-3">
                   <div class="choice-card">
-                    <input type="radio" name="fi-radio-groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="6" data-ship-label="Versand" checked>
+                    <input type="radio" name="fi-radio-groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="5" data-ship-label="DHL Päckchen S" checked>
                     <label class="choice-label" for="size-s">
                       <span class="choice-title">Klein</span>
                       <span class="choice-desc">bis ca. 6 cm (z. B. Clip, Anhänger, kleine Halterung)</span>
@@ -117,7 +117,7 @@
                   </div>
 
                   <div class="choice-card">
-                    <input type="radio" name="fi-radio-groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="Versand">
+                    <input type="radio" name="fi-radio-groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="DHL Päckchen M">
                     <label class="choice-label" for="size-m">
                       <span class="choice-title">Mittel</span>
                       <span class="choice-desc">bis ca. 12 cm (z. B. Handyhalter, Ersatzteil, Haken)</span>
@@ -126,7 +126,7 @@
                   </div>
 
                   <div class="choice-card">
-                    <input type="radio" name="fi-radio-groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="6" data-ship-label="Versand">
+                    <input type="radio" name="fi-radio-groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="9" data-ship-label="DHL Paket">
                     <label class="choice-label" for="size-l">
                       <span class="choice-title">Groß</span>
                       <span class="choice-desc">bis ca. 20 × 20 × 22 cm (z. B. Gehäuse, Box, Regalhalter)</span>
@@ -214,8 +214,8 @@
                     <input type="radio" name="fi-radio-lieferart" id="del-ship" value="Versand innerhalb Deutschlands">
                     <label class="choice-label" for="del-ship">
                       <span class="choice-title">Versand (Deutschland)</span>
-                      <span class="choice-desc" id="ship-type-desc">Fester Versandpreis innerhalb Deutschlands</span>
-                      <span class="choice-price" id="ship-price-label">+ 6 €</span>
+                      <span class="choice-desc" id="ship-type-desc">Passend zur Größe inklusive Verpackung</span>
+                      <span class="choice-price" id="ship-price-label">+ 5 €</span>
                     </label>
                   </div>
                 </div>
@@ -378,9 +378,10 @@
         var isDesign = document.getElementById('mode-design').checked;
         var base = parseInt(selectedSize.dataset.base, 10);
         var ship = parseInt(selectedSize.dataset.ship, 10);
+        var shipType = selectedSize.dataset.shipLabel;
 
         shipPriceLabel.textContent = '+ ' + ship + ' €';
-        shipTypeDesc.textContent = 'Fester Versandpreis innerhalb Deutschlands';
+        shipTypeDesc.textContent = 'Passend zur Größe inklusive Verpackung (' + shipType + ')';
 
         var totalText = (isShipping ? base + ship : base) + ' €';
         if (isDesign) {
@@ -388,7 +389,7 @@
         }
 
         if (isShipping) {
-          hiddenShip.value = ship + ' € (Versand Deutschland)';
+          hiddenShip.value = ship + ' € (' + shipType + ')';
           hiddenTotal.value = totalText;
         } else {
           hiddenShip.value = '0 € (Abholung in Lüdinghausen)';
@@ -426,7 +427,7 @@
         }
 
         document.getElementById('rev-ship').textContent = isShipping
-          ? 'Versand Deutschland (+ ' + ship + ' €)'
+          ? 'Versand Deutschland (+ ' + ship + ' €, ' + selectedSize.dataset.shipLabel + ')'
           : 'Persönlich abholen in Lüdinghausen (0 €)';
         document.getElementById('rev-name').textContent = document.getElementById('p-name').value.trim();
         document.getElementById('rev-email').textContent = document.getElementById('p-email').value.trim();
