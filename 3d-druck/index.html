@@ -101,36 +101,36 @@
           <form id="print-form" action="https://forminit.com/f/i2gccn26a1o" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="fi-text-formular" value="3D-Druck-Anfrage">
             <input type="hidden" name="fi-text-versandkosten" id="hidden-shipping" value="0 € (Abholung in Lüdinghausen)">
-            <input type="hidden" name="fi-text-richtpreis" id="hidden-total" value="ab 5 €">
+            <input type="hidden" name="fi-text-gesamtpreis" id="hidden-total" value="5 €">
 
             <div class="shop-panel" id="step-1-panel">
               <div class="shop-step">
                 <div class="shop-step-title">1. Größe wählen</div>
                 <div class="option-grid-3">
                   <div class="choice-card">
-                    <input type="radio" name="fi-radio-groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="5" data-ship-label="Päckchen" checked>
+                    <input type="radio" name="fi-radio-groesse" id="size-s" value="Klein (bis ca. 6 cm)" data-base="5" data-ship="6" data-ship-label="Versand" checked>
                     <label class="choice-label" for="size-s">
                       <span class="choice-title">Klein</span>
                       <span class="choice-desc">bis ca. 6 cm (z. B. Clip, Anhänger, kleine Halterung)</span>
-                      <span class="choice-price">ab 5 €</span>
+                      <span class="choice-price">5 €</span>
                     </label>
                   </div>
 
                   <div class="choice-card">
-                    <input type="radio" name="fi-radio-groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="Päckchen">
+                    <input type="radio" name="fi-radio-groesse" id="size-m" value="Mittel (bis ca. 12 cm)" data-base="12" data-ship="6" data-ship-label="Versand">
                     <label class="choice-label" for="size-m">
                       <span class="choice-title">Mittel</span>
                       <span class="choice-desc">bis ca. 12 cm (z. B. Handyhalter, Ersatzteil, Haken)</span>
-                      <span class="choice-price">ab 12 €</span>
+                      <span class="choice-price">12 €</span>
                     </label>
                   </div>
 
                   <div class="choice-card">
-                    <input type="radio" name="fi-radio-groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="8" data-ship-label="Paket">
+                    <input type="radio" name="fi-radio-groesse" id="size-l" value="Groß (bis ca. 20 × 20 × 22 cm)" data-base="25" data-ship="6" data-ship-label="Versand">
                     <label class="choice-label" for="size-l">
                       <span class="choice-title">Groß</span>
                       <span class="choice-desc">bis ca. 20 × 20 × 22 cm (z. B. Gehäuse, Box, Regalhalter)</span>
-                      <span class="choice-price">ab 25 €</span>
+                      <span class="choice-price">25 €</span>
                     </label>
                   </div>
                 </div>
@@ -214,8 +214,8 @@
                     <input type="radio" name="fi-radio-lieferart" id="del-ship" value="Versand innerhalb Deutschlands">
                     <label class="choice-label" for="del-ship">
                       <span class="choice-title">Versand (Deutschland)</span>
-                      <span class="choice-desc" id="ship-type-desc">Automatisch passend zur Größe (Päckchen)</span>
-                      <span class="choice-price" id="ship-price-label">+ 5 €</span>
+                      <span class="choice-desc" id="ship-type-desc">Fester Versandpreis innerhalb Deutschlands</span>
+                      <span class="choice-price" id="ship-price-label">+ 6 €</span>
                     </label>
                   </div>
                 </div>
@@ -243,7 +243,7 @@
 
             <div class="review-card" id="step-2-panel" hidden>
               <h2>Ihre Übersicht vor dem Absenden</h2>
-              <p class="file-hint">Bitte prüfen Sie Ihre Angaben kurz. Es wird noch nicht direkt gedruckt – Sie erhalten den endgültigen Festpreis vorab zur Freigabe.</p>
+              <p class="file-hint">Bitte prüfen Sie Ihre Angaben kurz vor dem Absenden.</p>
 
               <div class="spec-tags" style="margin-top: 1rem;">
                 <span class="spec-tag">Material: PLA</span>
@@ -284,8 +284,8 @@
                   <span class="review-val" id="rev-note"></span>
                 </li>
                 <li class="review-total-row">
-                  <span class="review-key">Richtpreis gesamt</span>
-                  <span class="review-val tabular" id="rev-total">ab 5 €</span>
+                  <span class="review-key">Gesamtpreis</span>
+                  <span class="review-val tabular" id="rev-total">5 €</span>
                 </li>
               </ul>
 
@@ -378,18 +378,17 @@
         var isDesign = document.getElementById('mode-design').checked;
         var base = parseInt(selectedSize.dataset.base, 10);
         var ship = parseInt(selectedSize.dataset.ship, 10);
-        var shipType = selectedSize.dataset.shipLabel;
 
         shipPriceLabel.textContent = '+ ' + ship + ' €';
-        shipTypeDesc.textContent = 'Automatisch passend zur Größe (' + shipType + ')';
+        shipTypeDesc.textContent = 'Fester Versandpreis innerhalb Deutschlands';
 
-        var totalText = 'ab ' + (isShipping ? base + ship : base) + ' €';
+        var totalText = (isShipping ? base + ship : base) + ' €';
         if (isDesign) {
-          totalText += ' (+ Design)';
+          totalText += ' (+ Design nach Absprache)';
         }
 
         if (isShipping) {
-          hiddenShip.value = ship + ' € (' + shipType + ')';
+          hiddenShip.value = ship + ' € (Versand Deutschland)';
           hiddenTotal.value = totalText;
         } else {
           hiddenShip.value = '0 € (Abholung in Lüdinghausen)';
@@ -402,9 +401,8 @@
         var isDesign = document.getElementById('mode-design').checked;
         var isShipping = document.getElementById('del-ship').checked;
         var ship = parseInt(selectedSize.dataset.ship, 10);
-        var shipType = selectedSize.dataset.shipLabel;
 
-        document.getElementById('rev-size').textContent = selectedSize.value + ' (ab ' + selectedSize.dataset.base + ' €)';
+        document.getElementById('rev-size').textContent = selectedSize.value + ' (' + selectedSize.dataset.base + ' €)';
         document.getElementById('rev-mode').textContent = isDesign ? 'Eigenes Design' : 'Eigene Datei';
 
         var activeInput = isDesign ? photoFileInput : stlFileInput;
@@ -428,7 +426,7 @@
         }
 
         document.getElementById('rev-ship').textContent = isShipping
-          ? 'Versand (' + shipType + ', + ' + ship + ' €)'
+          ? 'Versand Deutschland (+ ' + ship + ' €)'
           : 'Persönlich abholen in Lüdinghausen (0 €)';
         document.getElementById('rev-name').textContent = document.getElementById('p-name').value.trim();
         document.getElementById('rev-email').textContent = document.getElementById('p-email').value.trim();
@@ -623,7 +621,7 @@
             throw new Error('Forminit error');
           }
           statusBox.className = 'form-status is-success';
-          statusBox.textContent = 'Vielen Dank! Ihre 3D-Druck-Anfrage wurde gesendet. Ich melde mich kurzfristig per E-Mail zur Abstimmung und mit dem Festpreis.';
+          statusBox.textContent = 'Vielen Dank! Ihre 3D-Druck-Anfrage wurde gesendet. Ich melde mich kurzfristig per E-Mail bei Ihnen.';
           form.reset();
           renderStlFiles();
           renderPhotoFiles();
