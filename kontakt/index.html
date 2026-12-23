@@ -116,6 +116,39 @@
                 </optgroup>
                 <option value="Sonstiges">Sonstiges</option>
               </select>
+              <script>
+                (function () {
+                  var sel = document.getElementById('c-thema');
+                  if (!sel) return;
+                  var map = {
+                    'laptop': 'Langsamer PC: Aufräumen & Check (59 €)',
+                    'pc-check': 'Langsamer PC: Aufräumen & Check (59 €)',
+                    'printer': 'Drucker einrichten (35 €)',
+                    'drucker': 'Drucker einrichten (35 €)',
+                    'router': 'WLAN / Router einrichten oder verbessern (45 €)',
+                    'wlan': 'WLAN / Router einrichten oder verbessern (45 €)',
+                    'phone': 'Handy oder Tablet einrichten (45 €)',
+                    'handy': 'Handy oder Tablet einrichten (45 €)',
+                    'email': 'E-Mail-Konto einrichten (35 €)',
+                    'windows': 'Windows neu aufsetzen inkl. Datensicherung (89 €)',
+                    'ki': 'KI-Einstieg: Einzeltermin (45 €)',
+                    'firmen': 'Für Firmen & Läden: KI & Automatisierung'
+                  };
+                  var key = null;
+                  if ('URLSearchParams' in window) {
+                    key = new URLSearchParams(window.location.search).get('thema');
+                  }
+                  if (!key) {
+                    try {
+                      key = sessionStorage.getItem('witteler_thema');
+                      sessionStorage.removeItem('witteler_thema');
+                    } catch (e) {}
+                  }
+                  if (key && map[key]) {
+                    sel.value = map[key];
+                  }
+                })();
+              </script>
             </div>
 
             <div class="field">

@@ -68,7 +68,13 @@
 
       panel.querySelector('.hero-desk-service').textContent = info.service;
       panel.querySelector('.hero-desk-price').textContent = info.price;
-      panel.querySelector('.hero-desk-action a').textContent = info.cta;
+      var ctaLink = panel.querySelector('.hero-desk-action a');
+      ctaLink.textContent = info.cta;
+      ctaLink.addEventListener('click', function () {
+        try {
+          sessionStorage.setItem('witteler_thema', name);
+        } catch (e) {}
+      });
     }
 
     buttons.forEach(function (btn) {
