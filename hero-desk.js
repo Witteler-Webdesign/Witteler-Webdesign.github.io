@@ -40,8 +40,6 @@
     }
 
     var buttons = card.querySelectorAll('.desk-hotspot[data-device]');
-    var fixed = {};
-    var totalDevices = Object.keys(DEVICES).length;
 
     function getDeviceGroup(name) {
       return card.querySelector('.desk-device[data-device="' + name + '"]');
@@ -51,43 +49,6 @@
       buttons.forEach(function (btn) {
         btn.classList.toggle('is-selected', btn.getAttribute('data-device') === activeName);
       });
-    }
-
-    function renderInitial() {
-      setSelected(null);
-      panel.innerHTML =
-        '<div class="hero-desk-copy">' +
-          '<p class="hero-desk-prompt">Was hakt bei Ihnen? Tippen Sie ein Gerät an.</p>' +
-        '</div>';
-    }
-
-    function renderAllFixed() {
-      setSelected(null);
-      panel.innerHTML =
-        '<div class="hero-desk-copy">' +
-          '<p class="hero-desk-service">Alles läuft wieder.</p>' +
-          '<p class="hero-desk-prompt">Alle fünf Geräte sind eingerichtet.</p>' +
-        '</div>' +
-        '<div class="hero-desk-action">' +
-          '<button type="button" class="btn btn-secondary" id="desk-reset-btn">Nochmal</button>' +
-        '</div>';
-
-      var resetBtn = document.getElementById('desk-reset-btn');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-          fixed = {};
-          Object.keys(DEVICES).forEach(function (name) {
-            var grp = getDeviceGroup(name);
-            if (grp) {
-              grp.classList.remove('is-fixed');
-            }
-          });
-          buttons.forEach(function (btn) {
-            btn.setAttribute('aria-pressed', 'false');
-          });
-          renderInitial();
-        });
-      }
     }
 
     function renderDevice(name) {
@@ -116,7 +77,6 @@
         if (!DEVICES[name]) {
           return;
         }
-        fixed[name] = true;
         btn.setAttribute('aria-pressed', 'true');
 
         var grp = getDeviceGroup(name);
@@ -124,11 +84,7 @@
           grp.classList.add('is-fixed');
         }
 
-        if (Object.keys(fixed).length >= totalDevices) {
-          renderAllFixed();
-        } else {
-          renderDevice(name);
-        }
+        renderDevice(name);
       });
     });
 

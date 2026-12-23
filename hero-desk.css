@@ -1,8 +1,8 @@
 /* „Was hakt bei Ihnen?“-Schreibtisch im Hero-Bereich */
 .hero-grid-desk {
   display: grid;
-  grid-template-columns: 1.02fr 1.18fr;
-  gap: 2.5rem;
+  grid-template-columns: 0.92fr 1.28fr;
+  gap: 2.25rem;
   align-items: center;
 }
 
@@ -10,7 +10,7 @@
   background-color: var(--surface);
   box-shadow: var(--shadow-card);
   border-radius: 14px;
-  padding: 1.15rem;
+  padding: 0.95rem;
   width: 100%;
   max-width: 100%;
 }
@@ -62,11 +62,11 @@
   background-color: rgba(232, 163, 61, 0.08);
 }
 
-.desk-hotspot--router { left: 22.5%; top: 32%; width: 17%; height: 22%; }
-.desk-hotspot--3d     { left: 75%;   top: 29%; width: 25%; height: 34%; }
-.desk-hotspot--laptop { left: 39%;   top: 52%; width: 24%; height: 26%; }
-.desk-hotspot--printer{ left: 66%;   top: 57%; width: 23%; height: 25%; }
-.desk-hotspot--phone  { left: 48%;   top: 74%; width: 15%; height: 18%; }
+.desk-hotspot--router { left: 25%;   top: 30%; width: 17%; height: 24%; }
+.desk-hotspot--3d     { left: 73%;   top: 28%; width: 25%; height: 34%; }
+.desk-hotspot--laptop { left: 32.5%; top: 53%; width: 25%; height: 28%; }
+.desk-hotspot--printer{ left: 70%;   top: 57%; width: 24%; height: 26%; }
+.desk-hotspot--phone  { left: 50%;   top: 73%; width: 16%; height: 18%; }
 
 /* Feste Höhe unter der Szene, damit nichts springt */
 .hero-desk-panel {
