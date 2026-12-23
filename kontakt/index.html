@@ -96,10 +96,24 @@
             <div class="field">
               <label for="c-thema">Worum geht es? *</label>
               <select id="c-thema" name="fi-select-thema" required>
-                <option value="PC-Hilfe vor Ort">PC-Hilfe vor Ort</option>
-                <option value="KI-Einstieg">KI-Einstieg</option>
-                <option value="3D-Druck auf Anfrage">3D-Druck auf Anfrage</option>
-                <option value="Für Firmen und Läden">Für Firmen und Läden</option>
+                <optgroup label="PC-Hilfe vor Ort">
+                  <option value="PC-Hilfe vor Ort (allgemein)">PC-Hilfe vor Ort (allgemein)</option>
+                  <option value="Langsamer PC: Aufräumen &amp; Check (59 €)">Langsamer PC: Aufräumen &amp; Check (59 €)</option>
+                  <option value="Drucker einrichten (35 €)">Drucker einrichten (35 €)</option>
+                  <option value="E-Mail-Konto einrichten (35 €)">E-Mail-Konto einrichten (35 €)</option>
+                  <option value="WLAN / Router einrichten oder verbessern (45 €)">WLAN / Router einrichten oder verbessern (45 €)</option>
+                  <option value="Handy oder Tablet einrichten (45 €)">Handy oder Tablet einrichten (45 €)</option>
+                  <option value="Windows neu aufsetzen inkl. Datensicherung (89 €)">Windows neu aufsetzen inkl. Datensicherung (89 €)</option>
+                </optgroup>
+                <optgroup label="KI-Einstieg">
+                  <option value="KI-Einstieg: Einzeltermin (45 €)">KI-Einstieg: Einzeltermin (45 €)</option>
+                  <option value="KI-Einstieg: Gruppenkurs (20 € pro Person)">KI-Einstieg: Gruppenkurs (20 € pro Person)</option>
+                </optgroup>
+                <optgroup label="3D-Druck &amp; Firmen">
+                  <option value="3D-Druck auf Anfrage">3D-Druck auf Anfrage</option>
+                  <option value="Für Firmen &amp; Läden: KI &amp; Automatisierung">Für Firmen &amp; Läden: KI &amp; Automatisierung</option>
+                  <option value="Für Firmen &amp; Läden: Software &amp; Webseiten">Für Firmen &amp; Läden: Software &amp; Webseiten</option>
+                </optgroup>
                 <option value="Sonstiges">Sonstiges</option>
               </select>
             </div>
@@ -170,10 +184,29 @@
       }
 
       var form = document.getElementById('contact-form');
+      var themaSelect = document.getElementById('c-thema');
       var statusBox = document.getElementById('contact-status');
       var submitBtn = document.getElementById('contact-submit');
       var forminit;
       var sending = false;
+
+      var TOPIC_MAP = {
+        'pc-check': 'Langsamer PC: Aufräumen & Check (59 €)',
+        'drucker': 'Drucker einrichten (35 €)',
+        'wlan': 'WLAN / Router einrichten oder verbessern (45 €)',
+        'handy': 'Handy oder Tablet einrichten (45 €)',
+        'email': 'E-Mail-Konto einrichten (35 €)',
+        'windows': 'Windows neu aufsetzen inkl. Datensicherung (89 €)',
+        'ki': 'KI-Einstieg: Einzeltermin (45 €)',
+        'firmen': 'Für Firmen & Läden: KI & Automatisierung'
+      };
+
+      if (themaSelect && 'URLSearchParams' in window) {
+        var param = new URLSearchParams(window.location.search).get('thema');
+        if (param && TOPIC_MAP[param]) {
+          themaSelect.value = TOPIC_MAP[param];
+        }
+      }
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();

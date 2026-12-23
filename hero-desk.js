@@ -3,25 +3,25 @@
     laptop: {
       service: 'Langsamer PC: Aufräumen & Check',
       price: '59 €',
-      href: '/kontakt/',
+      href: '/kontakt/?thema=pc-check',
       cta: 'Termin anfragen'
     },
     router: {
       service: 'WLAN einrichten oder verbessern',
       price: '45 €',
-      href: '/kontakt/',
+      href: '/kontakt/?thema=wlan',
       cta: 'Termin anfragen'
     },
     printer: {
       service: 'Drucker einrichten',
       price: '35 €',
-      href: '/kontakt/',
+      href: '/kontakt/?thema=drucker',
       cta: 'Termin anfragen'
     },
     phone: {
       service: 'Handy einrichten & Daten übertragen',
       price: '45 €',
-      href: '/kontakt/',
+      href: '/kontakt/?thema=handy',
       cta: 'Termin anfragen'
     },
     printer3d: {
