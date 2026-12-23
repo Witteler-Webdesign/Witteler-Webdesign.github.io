@@ -1,0 +1,360 @@
+/* „Was hakt bei Ihnen?“-Schreibtisch im Hero-Bereich */
+.hero-grid-desk {
+  display: grid;
+  grid-template-columns: 1.02fr 1.18fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-desk-card {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  border-radius: 14px;
+  padding: 1.15rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero-desk-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 520 / 370;
+  border-radius: 10px;
+  background-color: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.hero-desk-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Echte klickbare & tastaturbedienbare Buttons (min. 44x44px) */
+.desk-hotspot {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.desk-hotspot:hover {
+  background-color: rgba(31, 58, 95, 0.05);
+  border-color: rgba(31, 58, 95, 0.22);
+}
+
+.desk-hotspot.is-selected {
+  border-color: rgba(232, 163, 61, 0.75);
+  background-color: rgba(232, 163, 61, 0.06);
+}
+
+.desk-hotspot:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+  background-color: rgba(232, 163, 61, 0.08);
+}
+
+.desk-hotspot--router { left: 22.5%; top: 32%; width: 17%; height: 22%; }
+.desk-hotspot--3d     { left: 75%;   top: 29%; width: 25%; height: 34%; }
+.desk-hotspot--laptop { left: 39%;   top: 52%; width: 24%; height: 26%; }
+.desk-hotspot--printer{ left: 66%;   top: 57%; width: 23%; height: 25%; }
+.desk-hotspot--phone  { left: 48%;   top: 74%; width: 15%; height: 18%; }
+
+/* Feste Höhe unter der Szene, damit nichts springt */
+.hero-desk-panel {
+  margin-top: 0.9rem;
+  height: 112px;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background-color: var(--bg);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-desk-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.hero-desk-prompt {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hero-desk-service {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-desk-price {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-desk-action {
+  flex-shrink: 0;
+}
+
+.hero-desk-action .btn {
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* Geräte-Zustände & reine transform/opacity-Animationen */
+.desk-device {
+  transition: opacity 240ms var(--ease-out);
+}
+
+.desk-check {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 260ms var(--ease-out), transform 300ms var(--ease-out);
+}
+
+.desk-device.is-fixed .desk-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 1. Laptop: Ladebalken hängt -> läuft durch */
+.laptop-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: laptop-stutter 2.4s ease-in-out infinite;
+}
+
+.desk-device.is-fixed .laptop-bar {
+  animation: none;
+  transform: scaleX(1);
+  fill: #1F3A5F;
+}
+
+.laptop-alert {
+  transition: opacity 220ms ease;
+}
+
+.desk-device.is-fixed .laptop-alert {
+  opacity: 0;
+}
+
+@keyframes laptop-stutter {
+  0%, 100% { transform: scaleX(0.32); }
+  45%      { transform: scaleX(0.42); }
+  55%      { transform: scaleX(0.34); }
+  75%      { transform: scaleX(0.40); }
+}
+
+/* 2. Router: Signal bricht ab -> Wellen breiten sich ruhig aus */
+.router-led-warn {
+  animation: blink-warn 1.3s ease-in-out infinite;
+}
+
+.desk-device.is-fixed .router-led-warn {
+  animation: none;
+  opacity: 0;
+}
+
+.router-wave {
+  opacity: 0.18;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: wave-glitch 2.2s ease-in-out infinite;
+}
+
+.desk-device.is-fixed .router-wave--1 {
+  animation: wave-smooth 2.2s ease-out infinite;
+}
+
+.desk-device.is-fixed .router-wave--2 {
+  animation: wave-smooth 2.2s ease-out 0.35s infinite;
+}
+
+.desk-device.is-fixed .router-wave--3 {
+  animation: wave-smooth 2.2s ease-out 0.7s infinite;
+}
+
+@keyframes blink-warn {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+@keyframes wave-glitch {
+  0%, 60%, 100% { opacity: 0.12; transform: scale(0.92); }
+  25%           { opacity: 0.55; transform: scale(1); }
+}
+
+@keyframes wave-smooth {
+  0%   { opacity: 0.25; transform: scale(0.9); }
+  50%  { opacity: 0.95; transform: scale(1.04); }
+  100% { opacity: 0.25; transform: scale(0.9); }
+}
+
+/* 3. Drucker: Papierstau -> Blatt kommt sauber heraus */
+.printer-paper {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: paper-jam 1.8s ease-in-out infinite;
+  transition: transform 420ms var(--ease-out);
+}
+
+.desk-device.is-fixed .printer-paper {
+  animation: none;
+  transform: translate(-10px, 11px) rotate(0deg);
+}
+
+.printer-led-warn {
+  animation: blink-warn 1.1s ease-in-out infinite;
+}
+
+.desk-device.is-fixed .printer-led-warn {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes paper-jam {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50%      { transform: translate(-2px, 2px) rotate(-1deg); }
+}
+
+/* 4. Handy: leerer Bildschirm -> Apps und Fotos ziehen ein */
+.phone-empty-dot {
+  animation: blink-warn 1.6s ease-in-out infinite;
+}
+
+.desk-device.is-fixed .phone-empty-dot {
+  animation: none;
+  opacity: 0;
+}
+
+.phone-app {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+
+.desk-device.is-fixed .phone-app--1 { opacity: 1; transform: translateY(0); transition-delay: 40ms; }
+.desk-device.is-fixed .phone-app--2 { opacity: 1; transform: translateY(0); transition-delay: 110ms; }
+.desk-device.is-fixed .phone-app--3 { opacity: 1; transform: translateY(0); transition-delay: 180ms; }
+.desk-device.is-fixed .phone-app--4 { opacity: 1; transform: translateY(0); transition-delay: 250ms; }
+
+/* 5. 3D-Drucker: druckt Schicht für Schicht das W-Schild */
+.printer3d-head {
+  animation: head-move 2.4s ease-in-out infinite;
+  transition: transform 360ms var(--ease-out);
+}
+
+.desk-device.is-fixed .printer3d-head {
+  animation: none;
+  transform: translate(-12px, -8px);
+}
+
+.printer3d-layer--1 { animation: layer-build-1 2.8s ease-in-out infinite; }
+.printer3d-layer--2 { animation: layer-build-2 2.8s ease-in-out infinite; }
+.printer3d-layer--3 { animation: layer-build-3 2.8s ease-in-out infinite; }
+
+.desk-device.is-fixed .printer3d-layer--1,
+.desk-device.is-fixed .printer3d-layer--2,
+.desk-device.is-fixed .printer3d-layer--3 {
+  animation: none;
+  opacity: 1;
+}
+
+.printer3d-shield-done {
+  opacity: 0;
+  transition: opacity 280ms var(--ease-out);
+}
+
+.desk-device.is-fixed .printer3d-shield-done {
+  opacity: 1;
+}
+
+@keyframes head-move {
+  0%, 100% { transform: translate(-8px, 0); }
+  50%      { transform: translate(10px, 4px); }
+}
+
+@keyframes layer-build-1 {
+  0%, 15%   { opacity: 0.25; }
+  30%, 100% { opacity: 1; }
+}
+
+@keyframes layer-build-2 {
+  0%, 40%   { opacity: 0.15; }
+  55%, 100% { opacity: 1; }
+}
+
+@keyframes layer-build-3 {
+  0%, 65%   { opacity: 0.1; }
+  80%, 100% { opacity: 1; }
+}
+
+/* Pausieren, wenn außerhalb des Viewports oder Tab inaktiv */
+.hero-desk-card.is-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-desk-card *,
+  .hero-desk-card *::before,
+  .hero-desk-card *::after {
+    animation: none !important;
+    transition-duration: 120ms !important;
+  }
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .hero-grid-desk {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-desk-card {
+    padding: 0.75rem;
+  }
+
+  .hero-desk-panel {
+    height: auto;
+    min-height: 128px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.85rem;
+  }
+
+  .hero-desk-action {
+    width: 100%;
+  }
+
+  .hero-desk-action .btn {
+    width: 100%;
+  }
+}

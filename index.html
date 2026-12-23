@@ -18,6 +18,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css?v=13">
+  <link rel="stylesheet" href="/hero-desk.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,7 +83,7 @@
 
   <main id="hauptinhalt">
     <section class="hero">
-      <div class="container">
+      <div class="container hero-grid-desk">
         <div class="hero-content">
           <span class="badge-pill">
             <span class="badge-dot" aria-hidden="true"></span>
@@ -105,6 +106,171 @@
             </div>
           </div>
         </div>
+
+        <aside class="hero-desk-card" id="hero-desk-card" aria-label="Interaktiver Schreibtisch: Gerät antippen für Leistung und Preis">
+          <div class="hero-desk-stage">
+            <svg class="hero-desk-svg" viewBox="0 0 520 370" role="img" aria-label="Isometrischer Schreibtisch mit Laptop, WLAN-Router, Drucker, Handy und 3D-Drucker">
+              <defs>
+                <filter id="desk-shadow" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08"/>
+                </filter>
+                <g id="w-check-badge">
+                  <circle cx="0" cy="0" r="11" fill="#1F3A5F" stroke="#FFFFFF" stroke-width="2"/>
+                  <path d="M-4.5 0.5l3 3 6-6" fill="none" stroke="#E8A33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </defs>
+
+              <!-- Bodenschatten unter Schreibtisch -->
+              <polygon points="260,342 465,244 260,152 55,244" fill="#0F172A" opacity="0.05"/>
+
+              <!-- Tischbeine -->
+              <path d="M58 190 L58 292 L68 296 L68 194 Z" fill="#1F3A5F"/>
+              <path d="M452 190 L452 292 L462 288 L462 186 Z" fill="#1F3A5F"/>
+              <path d="M255 294 L255 344 L265 344 L265 294 Z" fill="#334155"/>
+
+              <!-- Isometrische Tischplatte -->
+              <g filter="url(#desk-shadow)">
+                <polygon points="260,74 488,180 260,294 32,180" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+                <polygon points="32,180 260,294 260,307 32,193" fill="#E2E8F0"/>
+                <polygon points="488,180 260,294 260,307 488,193" fill="#CBD5E1"/>
+              </g>
+
+              <!-- Dezente Schreibtischunterlage -->
+              <polygon points="222,158 318,204 226,250 130,204" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+
+              <!-- 1. WLAN-ROUTER (hinten links) -->
+              <g class="desk-device" data-device="router">
+                <polygon points="118,148 156,129 118,110 80,129" fill="#0F172A" opacity="0.08"/>
+                <!-- Antennen -->
+                <rect x="93" y="88" width="4" height="32" rx="2" fill="#1F3A5F"/>
+                <rect x="137" y="84" width="4" height="32" rx="2" fill="#1F3A5F"/>
+                <!-- Gehäuse -->
+                <polygon points="118,108 152,124 118,141 84,124" fill="#334155"/>
+                <polygon points="84,124 118,141 118,150 84,133" fill="#1F3A5F"/>
+                <polygon points="152,124 118,141 118,150 152,133" fill="#0F172A"/>
+                <!-- Status-LED -->
+                <circle class="router-led-warn" cx="105" cy="139" r="2.6" fill="#E8A33D"/>
+                <circle cx="112" cy="142" r="2.2" fill="#94A3B8"/>
+                <!-- WLAN-Wellen -->
+                <path class="router-wave router-wave--1" d="M106 86 A 16 16 0 0 1 130 86" fill="none" stroke="#1F3A5F" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="router-wave router-wave--2" d="M98 78 A 26 26 0 0 1 138 78" fill="none" stroke="#1F3A5F" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="router-wave router-wave--3" d="M90 70 A 36 36 0 0 1 146 70" fill="none" stroke="#E8A33D" stroke-width="2.4" stroke-linecap="round"/>
+                <use class="desk-check" href="#w-check-badge" x="150" y="92"/>
+              </g>
+
+              <!-- 2. 3D-DRUCKER (hinten rechts) -->
+              <g class="desk-device" data-device="printer3d">
+                <!-- Schatten & Basis -->
+                <polygon points="390,174 446,146 390,118 334,146" fill="#0F172A" opacity="0.08"/>
+                <polygon points="390,112 442,138 390,164 338,138" fill="#334155"/>
+                <polygon points="338,138 390,164 390,174 338,148" fill="#1F3A5F"/>
+                <polygon points="442,138 390,164 390,174 442,148" fill="#0F172A"/>
+                <!-- Druckbett -->
+                <polygon points="390,118 426,136 390,154 354,136" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+                <!-- Rahmen hinten & Seiten -->
+                <rect x="342" y="54" width="6" height="84" rx="2" fill="#1F3A5F"/>
+                <rect x="432" y="54" width="6" height="84" rx="2" fill="#1F3A5F"/>
+                <rect x="387" y="34" width="6" height="80" rx="2" fill="#334155"/>
+                <polygon points="390,32 438,56 390,80 342,56" fill="none" stroke="#1F3A5F" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Logo-Schild auf dem Druckbett (Schicht fuer Schicht) -->
+                <g transform="translate(390, 128)">
+                  <path class="printer3d-layer--1" d="M-12 2 C-12 10 -6 15 0 17 C6 15 12 10 12 2 Z" fill="#1F3A5F"/>
+                  <path class="printer3d-layer--2" d="M-14 -6 L-14 2 L14 2 L14 -6 Z" fill="#1F3A5F"/>
+                  <path class="printer3d-layer--3" d="M0 -13 L-14 -7 L-14 -5 L14 -5 L14 -7 Z" fill="#1F3A5F"/>
+                  <path class="printer3d-layer--3" d="M-7 -3 L-4 8 L-1.5 8 L0 2 L1.5 8 L4 8 L7 -3 L4.8 -3 L2.8 4 L1 -2 L-1 -2 L-2.8 4 L-4.8 -3 Z" fill="#FFFFFF"/>
+                  <path class="printer3d-shield-done" d="M3 -4 l2.5 2.5 5-5" fill="none" stroke="#E8A33D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <!-- Druckkopf -->
+                <g class="printer3d-head">
+                  <rect x="352" y="84" width="76" height="5" rx="2" fill="#475569"/>
+                  <rect x="380" y="78" width="20" height="17" rx="3" fill="#1F3A5F"/>
+                  <polygon points="387,95 393,95 390,102" fill="#E8A33D"/>
+                </g>
+                <use class="desk-check" href="#w-check-badge" x="440" y="60"/>
+              </g>
+
+              <!-- 3. LAPTOP (Mitte links) -->
+              <g class="desk-device" data-device="laptop">
+                <polygon points="205,236 266,205 205,174 144,205" fill="#0F172A" opacity="0.08"/>
+                <!-- Tastatur-Basis -->
+                <polygon points="205,172 262,201 205,230 148,201" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+                <polygon points="148,201 205,230 205,236 148,207" fill="#CBD5E1"/>
+                <polygon points="262,201 205,230 205,236 262,207" fill="#94A3B8"/>
+                <!-- Tastaturfeld & Touchpad -->
+                <polygon points="200,182 242,203 207,221 165,200" fill="#CBD5E1"/>
+                <polygon points="184,210 198,217 188,222 174,215" fill="#94A3B8"/>
+                <!-- Bildschirm-Ruecken & Rahmen -->
+                <polygon points="205,172 148,201 148,136 205,107" fill="#1F3A5F"/>
+                <polygon points="201,168 153,192 153,140 201,116" fill="#FFFFFF"/>
+                <!-- UI auf dem Bildschirm -->
+                <polygon points="196,133 158,152 158,145 196,126" fill="#F1F5F9"/>
+                <!-- Ladebalken (isometrisch ausgerichtet) -->
+                <g transform="matrix(0.894, -0.447, 0, 1, 160, 168)">
+                  <rect x="0" y="0" width="38" height="7" rx="3.5" fill="#E2E8F0"/>
+                  <rect class="laptop-bar" x="0" y="0" width="38" height="7" rx="3.5" fill="#E8A33D"/>
+                  <circle class="laptop-alert" cx="43" cy="3.5" r="3" fill="#E8A33D"/>
+                </g>
+                <use class="desk-check" href="#w-check-badge" x="242" y="148"/>
+              </g>
+
+              <!-- 4. DRUCKER (Mitte rechts) -->
+              <g class="desk-device" data-device="printer">
+                <polygon points="342,246 398,218 342,190 286,218" fill="#0F172A" opacity="0.08"/>
+                <!-- Papier-Einzug hinten -->
+                <polygon points="344,170 368,182 348,192 324,180" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                <!-- Drucker-Gehäuse -->
+                <polygon points="342,178 392,203 342,228 292,203" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                <polygon points="292,203 342,228 342,250 292,225" fill="#E2E8F0"/>
+                <polygon points="392,203 342,228 342,250 392,225" fill="#CBD5E1"/>
+                <!-- Navy Akzent-Deckel -->
+                <polygon points="342,184 378,202 342,220 306,202" fill="#1F3A5F"/>
+                <!-- Papier-Ausgabe-Schlitz & Blatt -->
+                <polygon points="298,216 334,234 334,239 298,221" fill="#0F172A"/>
+                <g class="printer-paper">
+                  <polygon points="304,218 330,231 312,241 286,228" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                  <line x1="302" y1="226" x2="318" y2="234" stroke="#CBD5E1" stroke-width="1.5"/>
+                  <line x1="297" y1="229" x2="311" y2="236" stroke="#CBD5E1" stroke-width="1.5"/>
+                </g>
+                <circle class="printer-led-warn" cx="356" cy="229" r="2.8" fill="#E8A33D"/>
+                <use class="desk-check" href="#w-check-badge" x="386" y="168"/>
+              </g>
+
+              <!-- 5. HANDY (vorne mittig) -->
+              <g class="desk-device" data-device="phone">
+                <polygon points="250,296 286,278 250,260 214,278" fill="#0F172A" opacity="0.1"/>
+                <!-- Gehäuse -->
+                <polygon points="250,256 284,273 250,290 216,273" fill="#0F172A"/>
+                <polygon points="216,273 250,290 250,294 216,277" fill="#1E293B"/>
+                <polygon points="284,273 250,290 250,294 284,277" fill="#0F172A"/>
+                <!-- Display -->
+                <polygon points="250,259 278,273 250,287 222,273" fill="#FFFFFF"/>
+                <!-- Leerer Wartepunkt -->
+                <circle class="phone-empty-dot" cx="250" cy="273" r="3" fill="#E8A33D"/>
+                <!-- Apps & Fotos nach Reparatur -->
+                <g transform="matrix(0.894, -0.447, 0.894, 0.447, 236, 273)">
+                  <rect class="phone-app phone-app--1" x="0" y="-7" width="8" height="8" rx="2" fill="#1F3A5F"/>
+                  <rect class="phone-app phone-app--2" x="11" y="-7" width="8" height="8" rx="2" fill="#E8A33D"/>
+                  <rect class="phone-app phone-app--3" x="0" y="4" width="8" height="8" rx="2" fill="#475569"/>
+                  <rect class="phone-app phone-app--4" x="11" y="4" width="8" height="8" rx="2" fill="#1F3A5F"/>
+                </g>
+                <use class="desk-check" href="#w-check-badge" x="282" y="248"/>
+              </g>
+            </svg>
+
+            <!-- Echte HTML-Buttons über den 5 Geräten (Tastatur, Fokus, >= 44px) -->
+            <button type="button" class="desk-hotspot desk-hotspot--router" data-device="router" aria-label="WLAN-Router reparieren: WLAN einrichten oder verbessern, 45 €" aria-pressed="false"></button>
+            <button type="button" class="desk-hotspot desk-hotspot--3d" data-device="printer3d" aria-label="3D-Drucker ansehen: 3D-Druck auf Anfrage, ab 5 €" aria-pressed="false"></button>
+            <button type="button" class="desk-hotspot desk-hotspot--laptop" data-device="laptop" aria-label="Laptop reparieren: Langsamer PC Aufräumen und Check, 59 €" aria-pressed="false"></button>
+            <button type="button" class="desk-hotspot desk-hotspot--printer" data-device="printer" aria-label="Drucker reparieren: Drucker einrichten, 35 €" aria-pressed="false"></button>
+            <button type="button" class="desk-hotspot desk-hotspot--phone" data-device="phone" aria-label="Handy reparieren: Handy einrichten und Daten übertragen, 45 €" aria-pressed="false"></button>
+          </div>
+
+          <div class="hero-desk-panel" id="hero-desk-panel" role="status" aria-live="polite">
+            <div class="hero-desk-copy">
+              <p class="hero-desk-prompt">Was hakt bei Ihnen? Tippen Sie ein Gerät an.</p>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -234,6 +400,7 @@
   </footer>
 
   <script src="/consent.js?v=2"></script>
+  <script src="/hero-desk.js?v=1"></script>
 
   <script>
     (function () {
