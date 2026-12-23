@@ -1773,7 +1773,21 @@ p {
 
   .site-nav a.nav-cta {
     margin-left: 0;
-    justify-content: center;
+    background-color: transparent;
+    color: var(--muted);
+    font-weight: 500;
+    justify-content: flex-start;
+  }
+
+  .site-nav a.nav-cta:hover {
+    background-color: var(--surface-muted);
+    color: var(--ink);
+  }
+
+  .site-nav a.nav-cta[aria-current="page"] {
+    background-color: var(--surface-muted);
+    color: var(--ink);
+    font-weight: 600;
   }
 }
 
