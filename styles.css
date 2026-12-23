@@ -1180,6 +1180,43 @@ p {
   top: 1.5rem;
 }
 
+/* 3D-Druck-Seite: kompakter Kopfbereich mit ruhiger Timelapse-Vorschau */
+.print-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) auto;
+  gap: 1.5rem 2.25rem;
+  align-items: center;
+}
+
+.print-preview-card {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  border-radius: 12px;
+  padding: 0.6rem;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.print-preview-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.print-preview-btn img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
 /* 3D-Druck Beispielfotos */
 .examples-section {
   margin-top: 2.5rem;
@@ -1694,8 +1731,14 @@ p {
   .about-layout,
   .catalog-grid,
   .rates-grid,
-  .hero-highlights {
+  .hero-highlights,
+  .print-hero-grid {
     grid-template-columns: 1fr;
+  }
+
+  .print-preview-card {
+    width: 185px;
+    margin: 0 auto;
   }
 
   .about-photo-card {
