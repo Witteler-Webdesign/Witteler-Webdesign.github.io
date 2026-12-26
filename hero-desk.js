@@ -26,7 +26,7 @@
     },
     printer3d: {
       service: '3D-Druck auf Anfrage',
-      price: 'ab 5 €',
+      price: '5 € – 25 €',
       href: '/3d-druck/',
       cta: 'Termin anfragen'
     }

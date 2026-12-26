@@ -6,6 +6,8 @@
   <title>3D-Druck auf Anfrage in Lüdinghausen – Witteler IT-Service</title>
   <meta name="description" content="3D-Druck Service in Lüdinghausen und deutschlandweiter Versand: STL-Datei hochladen oder eigenes Design nach Fotos und Maßen anfertigen lassen. Abholung oder Paketversand.">
   <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://forminit.com https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://forminit.com https://cloud.umami.is https://*.umami.is https://*.umami.dev; form-action 'self' https://forminit.com; base-uri 'self';">
   <link rel="canonical" href="https://witteler-webdesign.de/3d-druck/">
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="website">
@@ -420,7 +422,7 @@
 
         var totalText = (isShipping ? base + ship : base) + ' €';
         if (isDesign) {
-          totalText += ' (+ Design nach Absprache)';
+          totalText += ' (+ Design nach Absprache, meist 5–15 €)';
         }
 
         if (isShipping) {
@@ -737,6 +739,7 @@
         statusBox.textContent = '';
         sending = true;
         submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird gesendet …';
 
         try {
           if (!forminit) forminit = new Forminit();
@@ -773,6 +776,7 @@
         } finally {
           sending = false;
           submitBtn.disabled = false;
+          submitBtn.textContent = '3D-Druck-Anfrage absenden';
         }
       });
     })();

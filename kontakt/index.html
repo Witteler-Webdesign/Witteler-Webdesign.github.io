@@ -6,6 +6,8 @@
   <title>Kontakt – Witteler IT-Service Lüdinghausen</title>
   <meta name="description" content="Kontakt zu Witteler IT-Service in Lüdinghausen: +49 178 6860610, WhatsApp, julian.witteler@gmail.com oder direkt über das Anfrageformular.">
   <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://forminit.com https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://forminit.com https://cloud.umami.is https://*.umami.is https://*.umami.dev; form-action 'self' https://forminit.com; base-uri 'self';">
   <link rel="canonical" href="https://witteler-webdesign.de/kontakt/">
   <meta property="og:locale" content="de_DE">
   <meta property="og:type" content="website">
@@ -163,7 +165,7 @@
 
             <div class="field">
               <label for="c-tel">Telefonnummer (optional)</label>
-              <input id="c-tel" name="fi-sender-phone" type="tel" autocomplete="tel">
+              <input id="c-tel" name="fi-text-telefon" type="tel" autocomplete="tel">
             </div>
 
             <div class="field">
@@ -255,6 +257,7 @@
         statusBox.textContent = '';
         sending = true;
         submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird gesendet …';
 
         try {
           if (!forminit) forminit = new Forminit();
@@ -288,6 +291,7 @@
         } finally {
           sending = false;
           submitBtn.disabled = false;
+          submitBtn.textContent = 'Absenden';
         }
       });
     })();
