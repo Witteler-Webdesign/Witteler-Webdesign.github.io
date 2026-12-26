@@ -49,6 +49,15 @@
       buttons.forEach(function (btn) {
         btn.classList.toggle('is-selected', btn.getAttribute('data-device') === activeName);
       });
+      card.querySelectorAll('.desk-device[data-device]').forEach(function (dev) {
+        dev.classList.toggle('is-selected', dev.getAttribute('data-device') === activeName);
+      });
+    }
+
+    function setHovered(hoverName) {
+      card.querySelectorAll('.desk-device[data-device]').forEach(function (dev) {
+        dev.classList.toggle('is-hovered', dev.getAttribute('data-device') === hoverName);
+      });
     }
 
     function renderDevice(name) {
@@ -78,8 +87,22 @@
     }
 
     buttons.forEach(function (btn) {
+      var name = btn.getAttribute('data-device');
+
+      btn.addEventListener('mouseenter', function () {
+        setHovered(name);
+      });
+      btn.addEventListener('mouseleave', function () {
+        setHovered(null);
+      });
+      btn.addEventListener('focus', function () {
+        setHovered(name);
+      });
+      btn.addEventListener('blur', function () {
+        setHovered(null);
+      });
+
       btn.addEventListener('click', function () {
-        var name = btn.getAttribute('data-device');
         if (!DEVICES[name]) {
           return;
         }
