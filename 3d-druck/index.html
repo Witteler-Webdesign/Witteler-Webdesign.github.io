@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=13">
+  <link rel="stylesheet" href="/styles.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#hauptinhalt">Zum Hauptinhalt springen</a>
@@ -52,12 +52,26 @@
 
   <main id="hauptinhalt">
     <section class="page-header">
-      <div class="container">
-        <h1>3D-Druck auf Anfrage</h1>
-        <p>
-          Wählen Sie die passende Größe, laden Sie Ihre Druckdatei hoch und entscheiden Sie zwischen Abholung in
-          Lüdinghausen oder Versand.
-        </p>
+      <div class="container print-hero-grid">
+        <div>
+          <h1>3D-Druck auf Anfrage</h1>
+          <p>
+            Wählen Sie die passende Größe, laden Sie Ihre Druckdatei hoch und entscheiden Sie zwischen Abholung in
+            Lüdinghausen oder Versand.
+          </p>
+        </div>
+
+        <aside class="print-preview-card" aria-label="Kurzer Einblick in den 3D-Druck">
+          <button type="button" class="print-preview-btn" id="print-timelapse-btn" aria-label="3D-Druck-Vorschau abspielen">
+            <img
+              id="print-timelapse-img"
+              src="/assets/3d-druck-standbild.jpg"
+              alt="3D-Drucker beim Drucken eines schwarzen Bauteils"
+              width="320"
+              height="320"
+            >
+          </button>
+        </aside>
       </div>
     </section>
 
@@ -607,6 +621,61 @@
 
       var renderStlFiles = setupDropzone('stl-dropzone', stlFileInput, 'stl-file-list');
       var renderPhotoFiles = setupDropzone('photo-dropzone', photoFileInput, 'photo-file-list');
+
+      (function initTimelapse() {
+        var img = document.getElementById('print-timelapse-img');
+        var btn = document.getElementById('print-timelapse-btn');
+        if (!img || !btn) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var STILL_SRC = '/assets/3d-druck-standbild.jpg';
+        var GIF_SRC = '/assets/3d-druck-timelapse.gif';
+        var DURATION_MS = 4670;
+        var PAUSE_MS = 60000;
+        var isPlaying = false;
+        var playTimer = null;
+        var pauseTimer = null;
+        var inView = true;
+
+        function playOnce() {
+          if (isPlaying || document.hidden || !inView) return;
+          isPlaying = true;
+          clearTimeout(playTimer);
+          clearTimeout(pauseTimer);
+
+          var loader = new Image();
+          loader.onload = function () {
+            img.src = GIF_SRC + '?t=' + Date.now();
+            playTimer = setTimeout(function () {
+              img.src = STILL_SRC;
+              isPlaying = false;
+              pauseTimer = setTimeout(playOnce, PAUSE_MS);
+            }, DURATION_MS);
+          };
+          loader.onerror = function () {
+            isPlaying = false;
+          };
+          loader.src = GIF_SRC;
+        }
+
+        btn.addEventListener('click', function () {
+          if (!isPlaying) playOnce();
+        });
+
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              inView = entry.isIntersecting;
+              if (inView && !isPlaying && !pauseTimer) {
+                playOnce();
+              }
+            });
+          }, { threshold: 0.2 });
+          obs.observe(btn);
+        } else {
+          playOnce();
+        }
+      })();
 
       var lightbox = document.getElementById('example-lightbox');
       var lightboxImg = document.getElementById('lightbox-img');
