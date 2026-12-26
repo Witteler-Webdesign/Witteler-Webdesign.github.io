@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Info – Witteler IT-Service</title>
-  <meta name="description" content="Weitere Informationen, Hinweise und vertiefende Themen rund um Witteler IT-Service in Lüdinghausen.">
+  <meta name="description" content="Ausführliche Informationen zu Ablauf, Leistungen und 3D-Druck bei Witteler IT-Service in Lüdinghausen.">
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://forminit.com https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://forminit.com https://cloud.umami.is https://*.umami.is https://*.umami.dev; form-action 'self' https://forminit.com; base-uri 'self';">
@@ -13,29 +13,34 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Witteler IT-Service">
   <meta property="og:title" content="Info – Witteler IT-Service">
-  <meta property="og:description" content="Weitere Informationen und vertiefende Themen rund um Witteler IT-Service in Lüdinghausen.">
+  <meta property="og:description" content="Ausführliche Informationen zu Ablauf, Leistungen und 3D-Druck bei Witteler IT-Service in Lüdinghausen.">
   <meta property="og:url" content="https://witteler-webdesign.de/info/">
   <meta property="og:image" content="https://witteler-webdesign.de/assets/logo.jpeg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=15">
+  <link rel="stylesheet" href="/styles.css?v=16">
 </head>
 <body>
-  <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+  <a class="skip-link" href="#hauptinhalt">Zum Hauptinhalt springen</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
-        <img class="brand-logo" src="/assets/logo-mark.png" alt="Witteler IT-Service Logo" width="38" height="38">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M32 4L8 14v18c0 15.5 10.2 26.8 24 30 13.8-3.2 24-14.5 24-30V14L32 4z" fill="#1F3A5F"/>
+          <path d="M19 23l6.5 20h3.5l3-10.5L35 43h3.5L45 23h-4.5l-3.8 13-3-10h-3.4l-3 10-3.8-13H19z" fill="#FFFFFF"/>
+          <path d="M38 22l4 4 8-8" stroke="#E8A33D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
         <span>Witteler IT-Service</span>
       </a>
-      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Menü öffnen">
-      <label class="nav-toggle-label" for="nav-toggle" aria-label="Menü öffnen oder schließen">
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
-        <span class="nav-toggle-text">Menü</span>
-      </label>
-      <nav class="main-nav" aria-label="Hauptnavigation">
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation" aria-label="Menü öffnen">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Menü</span>
+      </button>
+
+      <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <ul>
           <li><a href="/">Start</a></li>
           <li><a href="/leistungen/">Leistungen</a></li>
@@ -51,13 +56,32 @@
   <main id="hauptinhalt">
     <section class="page-header">
       <div class="container">
-        <h1>Info</h1>
-        <p>Hier entstehen in Kürze weitere Infos und vertiefende Themen.</p>
+        <h1>Infos &amp; Details</h1>
+        <p>Hier finden Sie ausführliche Erklärungen, Abläufe und Hintergründe zu unseren Angeboten – übersichtlich auf eigenen Unterseiten.</p>
       </div>
     </section>
 
     <section class="section" style="padding-top: 1rem;">
       <div class="container">
+        <div class="info-hub-grid">
+          <article class="info-hub-card">
+            <div class="info-photo-slot">Platz für Foto (3D-Druck)</div>
+            <h2>3D-Druck Infos</h2>
+            <p>Alles rund um Ablauf, Materialien (PLA &amp; PETG), Dateiformate, eigenes Design sowie Abholung und Versand.</p>
+            <div class="info-hub-actions">
+              <a class="btn btn-primary" href="/info/3d-druck/">Mehr zu 3D-Druck →</a>
+            </div>
+          </article>
+
+          <article class="info-hub-card">
+            <div class="info-photo-slot">Platz für Foto (Leistungen)</div>
+            <h2>Leistungen Infos</h2>
+            <p>Detaillierte Erklärungen zu jedem Paket – von PC-Hilfe und Betrugsschutz bis KI-Einstieg und Lösungen für Firmen.</p>
+            <div class="info-hub-actions">
+              <a class="btn btn-primary" href="/info/leistungen/">Mehr zu Leistungen →</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
